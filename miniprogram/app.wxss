@@ -132,6 +132,11 @@ page {
   --shadow-1: 0 8rpx 24rpx rgba(36, 55, 70, 0.08);
   --shadow-2: 0 12rpx 28rpx rgba(36, 55, 70, 0.12);
   --accent-glow: rgba(39, 106, 140, 0.3);
+
+  /* 纸感附加 token：纸边（硬阴影）+ 两处光斑 */
+  --paper-edge: rgba(36, 55, 70, 0.1);
+  --glow-a: rgba(122, 178, 208, 0.16);
+  --glow-b: rgba(216, 170, 112, 0.14);
 }
 
 .theme-night {
@@ -191,6 +196,10 @@ page {
   --shadow-1: 0 8rpx 24rpx rgba(6, 16, 24, 0.42);
   --shadow-2: 0 12rpx 30rpx rgba(6, 16, 24, 0.55);
   --accent-glow: rgba(131, 188, 220, 0.26);
+
+  --paper-edge: rgba(228, 237, 242, 0.1);
+  --glow-a: rgba(62, 112, 148, 0.34);
+  --glow-b: rgba(96, 74, 46, 0.3);
 }
 
 /* ===== 字体主题 ===== */
@@ -267,4 +276,15 @@ page {
 
 button::after {
   border: none;
+}
+
+/* ===== 纸感（只作用于云鲸两套主题）=====
+   双层阴影：一层 3rpx 的纸边硬阴影 + 主题软阴影；
+   圆角四角不完全相等（差 4–8rpx），再多就像没对齐了。
+   其它四套主题维持原样，不想因为换风格把老用户看惯的样子动掉。
+*/
+.theme-whale .card,
+.theme-whale-night .card {
+  border-radius: var(--r-lg) var(--r-lg) var(--r-md) var(--r-lg);
+  box-shadow: 0 3rpx 0 var(--paper-edge), var(--shadow-1);
 }

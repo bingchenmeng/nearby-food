@@ -995,3 +995,38 @@
   color: var(--ink-3, #6E7367);
   font-size: 26rpx;
 }
+
+/* ===== 纸感（只给云鲸两套主题）=====
+   三层叠加：① 纸边硬阴影 0 2/3rpx 0 + 主题软阴影，卡片有厚度
+             ② 四角不完全相等的圆角（4–8rpx 差），像手贴上去的纸片
+             ③ 页面顶部两层极淡径向光斑当纸纹，不引图片、不加包体积
+   别的主题不受影响。
+*/
+.theme-whale .page,
+.theme-whale-night .page {
+  background-image:
+    radial-gradient(880rpx 560rpx at 4% -6%, var(--glow-a) 0%, rgba(0, 0, 0, 0) 62%),
+    radial-gradient(740rpx 500rpx at 102% 2%, var(--glow-b) 0%, rgba(0, 0, 0, 0) 58%);
+}
+
+.theme-whale .feat,
+.theme-whale-night .feat {
+  border-radius: var(--r-lg) var(--r-lg) var(--r-md) var(--r-lg);
+  box-shadow: 0 3rpx 0 var(--paper-edge), var(--shadow-2);
+}
+
+.theme-whale .row,
+.theme-whale-night .row {
+  border-radius: var(--r-md) var(--r-md) var(--r-sm) var(--r-md);
+  box-shadow: 0 2rpx 0 var(--paper-edge), var(--shadow-1);
+}
+
+.theme-whale .sticky,
+.theme-whale-night .sticky {
+  border-radius: 0 0 var(--r-md) var(--r-sm);
+}
+
+.theme-whale .sticky.at-top,
+.theme-whale-night .sticky.at-top {
+  box-shadow: 0 2rpx 0 var(--paper-edge), var(--shadow-2);
+}
