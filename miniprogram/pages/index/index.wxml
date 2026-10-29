@@ -34,7 +34,7 @@
       <text class="search-icon">⌕</text>
       <input
         class="search-input"
-        placeholder="搜餐厅、菜品、菜系或口味"
+        placeholder="搜店名 / 菜品 / 菜系"
         placeholder-class="search-ph"
         value="{{keyword}}"
         confirm-type="search"
@@ -83,7 +83,7 @@
       {{listMode === 'all' ? (keyword ? '这家还没被吃明白' : '清单正在整理') : (listMode === 'want' ? '想去的还没攒起来' : '还没留下脚印')}}
     </view>
     <view class="empty-sub">
-      {{listMode === 'all' ? (keyword ? '换个词儿试试，或者点「全部」看整张地图' : '下拉刷新试试') : '在详情页点一下，就记在这儿了'}}
+      {{listMode === 'all' ? (keyword ? '换个词儿试试，或者点「全部」看整张地图' : '重新编译一次，数据在 miniprogram/data/foods.js 里') : '在详情页点一下，就记在这儿了'}}
     </view>
   </view>
 

@@ -4,6 +4,11 @@ page {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 28rpx;
   -webkit-font-smoothing: antialiased;
+
+  /* 圆角只有三档：小 / 中 / 大，胶囊一律 999rpx。跟主题无关，所以放在 page 上 */
+  --r-sm: 16rpx;
+  --r-md: 24rpx;
+  --r-lg: 32rpx;
 }
 
 /* ===== 主题变量 =====
@@ -33,6 +38,10 @@ page {
   --accent-2: #B9762F;
   --accent-2-deep: #A8703A;
   --accent-2-soft: #F9EFE0;
+
+  /* 阴影：浅色主题用墨色低透明度，night 用纯黑加浓度，否则深底上看不见吸附边界 */
+  --shadow-1: 0 8rpx 24rpx rgba(29, 34, 28, 0.05);
+  --shadow-2: 0 12rpx 28rpx rgba(29, 34, 28, 0.08);
 }
 
 .theme-rice {
@@ -58,6 +67,9 @@ page {
   --accent-2: #8C6A3F;
   --accent-2-deep: #6E5130;
   --accent-2-soft: #F7EBD8;
+
+  --shadow-1: 0 8rpx 24rpx rgba(42, 36, 28, 0.05);
+  --shadow-2: 0 12rpx 28rpx rgba(42, 36, 28, 0.08);
 }
 
 .theme-bean {
@@ -83,6 +95,9 @@ page {
   --accent-2: #C08A3E;
   --accent-2-deep: #9A6B28;
   --accent-2-soft: #FBF0DC;
+
+  --shadow-1: 0 8rpx 24rpx rgba(43, 36, 30, 0.05);
+  --shadow-2: 0 12rpx 28rpx rgba(43, 36, 30, 0.08);
 }
 
 .theme-night {
@@ -108,6 +123,9 @@ page {
   --accent-2: #E0A45C;
   --accent-2-deep: #C98B45;
   --accent-2-soft: #322A20;
+
+  --shadow-1: 0 8rpx 24rpx rgba(0, 0, 0, 0.38);
+  --shadow-2: 0 12rpx 30rpx rgba(0, 0, 0, 0.5);
 }
 
 /* ===== 字体主题 ===== */
@@ -118,7 +136,8 @@ page {
 .font-serif .page-title,
 .font-serif .block-title,
 .font-serif .empty-title,
-.font-serif .section-title {
+.font-serif .section-title,
+.font-serif .settings-btn {
   font-family: "FoodSerif", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   letter-spacing: 1rpx;
 }
@@ -152,10 +171,10 @@ page {
 
 .card {
   background: var(--surface, #FFFFFF);
-  border-radius: 30rpx;
+  border-radius: var(--r-lg);
   padding: 26rpx;
   margin-bottom: 22rpx;
-  box-shadow: 0 8rpx 26rpx rgba(29, 34, 28, 0.05);
+  box-shadow: var(--shadow-1, 0 8rpx 26rpx rgba(29, 34, 28, 0.05));
 }
 
 .title {

@@ -32,7 +32,7 @@
 
   <view class="block">
     <view class="block-title">为什么推荐</view>
-    <view class="body">{{food.reason}}</view>
+    <view class="body">{{food.reason || '这条还没来得及写推荐理由'}}</view>
 
     <view wx:if="{{food.tasteTags.length}}" class="chips">
       <text wx:for="{{food.tasteTags}}" wx:key="*this" class="chip taste">{{item}}</text>

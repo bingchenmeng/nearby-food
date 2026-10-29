@@ -14,6 +14,35 @@ function buildPriceLabel(food) {
   return '';
 }
 
+// 精选大卡：有图 + 有理由才拿得出手。
+// 以前是「前 3 条」= 最新 3 条，结果 0021-0023 三条都没有图，首屏是一整屏渐变占位。
+// 现在把挑选交给数据：先筛「有图且有理由」，再按信息完整度排（菜品名 > 价格 > 菜系），
+// 同分保持原顺序（createdAt 倒序），保证大图卡上不会出现半空的记录。
+function pickFeatured(list) {
+  const EMPTY_REASON = ['', '暂无推荐理由'];
+
+  const candidates = list.filter(
+    food =>
+      (food.imageUrl || food.imageFileID) &&
+      food.reason &&
+      EMPTY_REASON.indexOf(food.reason) === -1
+  );
+
+  const score = food => {
+    let value = 0;
+    if (food.dishName) value += 4;
+    if (food.priceValue || food.priceLabel) value += 2;
+    if (food.cuisine && food.cuisine !== '其他') value += 1;
+    return value;
+  };
+
+  return candidates
+    .map((food, index) => ({ food, index, score: score(food) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .slice(0, FEATURED_COUNT)
+    .map(item => item.food);
+}
+
 Page({
   data: {
     foods: [],
@@ -314,7 +343,18 @@ Page({
       return cuisineMatch && modeMatch && (!keyword || text.includes(keyword));
     });
 
-    this.setData({ filteredFoods });
+    // 精选置顶：大图卡的条数跟着实际候选走，候选不足 3 条就让剩余条目直接用行卡
+    const featured = pickFeatured(filteredFoods);
+    const featuredIds = {};
+    featured.forEach(food => {
+      featuredIds[food._id] = true;
+    });
+    const rest = filteredFoods.filter(food => !featuredIds[food._id]);
+
+    this.setData({
+      filteredFoods: featured.concat(rest),
+      featuredCount: featured.length
+    });
   },
 
   openDetail(e) {

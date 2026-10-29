@@ -36,13 +36,12 @@
   color: var(--ink-3, #6E7367);
   font-size: 24rpx;
   font-weight: 600;
-  font-family: "Songti SC", "STSong", "SimSun", serif;
   letter-spacing: 0.5rpx;
 }
 
 .eyebrow {
   color: var(--brand-muted, #8A9A83);
-  letter-spacing: 5rpx;
+  letter-spacing: 3rpx;
   font-size: 20rpx;
   font-weight: 700;
 }
@@ -109,7 +108,7 @@
 }
 
 .sticky.at-top {
-  box-shadow: 0 10rpx 24rpx rgba(29, 34, 28, 0.06);
+  box-shadow: var(--shadow-2, 0 10rpx 24rpx rgba(29, 34, 28, 0.06));
 }
 
 /* --- 搜索 --- */
@@ -117,10 +116,10 @@
   display: flex;
   align-items: center;
   background: var(--surface, #FFFFFF);
-  border-radius: 24rpx;
+  border-radius: var(--r-md);
   padding: 0 26rpx;
   height: 90rpx;
-  box-shadow: 0 8rpx 24rpx rgba(29, 34, 28, 0.05);
+  box-shadow: var(--shadow-1, 0 8rpx 24rpx rgba(29, 34, 28, 0.05));
 }
 
 .search-icon {
@@ -160,7 +159,7 @@
   margin-top: 18rpx;
   padding: 6rpx;
   background: rgba(255, 255, 255, 0.6);
-  border-radius: 20rpx;
+  border-radius: var(--r-md);
 }
 
 .seg-slider {
@@ -169,7 +168,7 @@
   top: 6rpx;
   bottom: 6rpx;
   width: calc((100% - 12rpx) / 3);
-  border-radius: 16rpx;
+  border-radius: var(--r-sm);
   background: var(--accent, #35603F);
   box-shadow: 0 8rpx 20rpx rgba(53, 96, 63, 0.22);
   transition: transform 0.24s cubic-bezier(0.22, 0.9, 0.3, 1);
@@ -241,7 +240,7 @@
 
 .pressed {
   transform: scale(0.978);
-  box-shadow: 0 4rpx 14rpx rgba(29, 34, 28, 0.05) !important;
+  box-shadow: var(--shadow-1, 0 4rpx 14rpx rgba(29, 34, 28, 0.05)) !important;
 }
 
 @keyframes cardIn {
@@ -257,10 +256,10 @@
 /* --- 精选大卡 --- */
 .feat {
   background: var(--surface, #FFFFFF);
-  border-radius: 32rpx;
+  border-radius: var(--r-lg);
   overflow: hidden;
   margin-bottom: 28rpx;
-  box-shadow: 0 14rpx 36rpx rgba(29, 34, 28, 0.08);
+  box-shadow: var(--shadow-2, 0 14rpx 36rpx rgba(29, 34, 28, 0.08));
   animation: cardIn 0.42s cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
 
@@ -381,10 +380,10 @@
 .row {
   display: flex;
   background: var(--surface, #FFFFFF);
-  border-radius: 26rpx;
+  border-radius: var(--r-md);
   padding: 18rpx;
   margin-bottom: 18rpx;
-  box-shadow: 0 6rpx 20rpx rgba(29, 34, 28, 0.05);
+  box-shadow: var(--shadow-1, 0 6rpx 20rpx rgba(29, 34, 28, 0.05));
   animation: cardIn 0.4s ease-out both;
 }
 
@@ -395,7 +394,7 @@
 .row-img {
   width: 176rpx;
   height: 176rpx;
-  border-radius: 20rpx;
+  border-radius: var(--r-md);
   display: block;
   background: var(--img-bg, #EFEADF);
   animation: imgIn 0.45s ease-out both;
@@ -479,7 +478,7 @@
 /* --- 骨架屏 --- */
 .skeleton {
   background: var(--surface, #FFFFFF);
-  border-radius: 32rpx;
+  border-radius: var(--r-lg);
   padding: 0 0 30rpx;
   margin-bottom: 26rpx;
   overflow: hidden;
@@ -621,7 +620,7 @@
 .sheet {
   width: 100%;
   background: var(--surface-2, #FBF8F0);
-  border-radius: 36rpx 36rpx 0 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
   padding: 18rpx 32rpx calc(44rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
   animation: slideup 0.26s cubic-bezier(0.22, 0.9, 0.3, 1);
@@ -651,7 +650,7 @@
 .sheet-media {
   position: relative;
   margin-top: 22rpx;
-  border-radius: 26rpx;
+  border-radius: var(--r-md);
   overflow: hidden;
   transition: filter 0.12s ease, transform 0.12s ease;
 }
@@ -799,7 +798,7 @@
   max-height: 88vh;
   box-sizing: border-box;
   background: var(--surface-2, #FBF8F0);
-  border-radius: 36rpx 36rpx 0 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
   padding: 26rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
   overflow-y: auto;
   animation: slideup 0.26s cubic-bezier(0.22, 0.9, 0.3, 1);
@@ -853,7 +852,7 @@
   width: 47.5%;
   box-sizing: border-box;
   background: var(--surface, #FFFFFF);
-  border-radius: 24rpx;
+  border-radius: var(--r-md);
   padding: 20rpx;
   margin-bottom: 18rpx;
   border: 2rpx solid transparent;
@@ -909,7 +908,7 @@
 
 .sp-fonts {
   background: var(--surface, #FFFFFF);
-  border-radius: 24rpx;
+  border-radius: var(--r-md);
   overflow: hidden;
 }
 

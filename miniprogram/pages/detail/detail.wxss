@@ -49,9 +49,9 @@
 .head {
   margin-top: -48rpx;
   background: var(--surface, #FFFFFF);
-  border-radius: 32rpx;
+  border-radius: var(--r-lg);
   padding: 34rpx 30rpx 30rpx;
-  box-shadow: 0 12rpx 34rpx rgba(29, 34, 28, 0.08);
+  box-shadow: var(--shadow-2, 0 12rpx 34rpx rgba(29, 34, 28, 0.08));
   position: relative;
 }
 
@@ -114,10 +114,10 @@
 /* --- 内容块 --- */
 .block {
   background: var(--surface, #FFFFFF);
-  border-radius: 30rpx;
+  border-radius: var(--r-lg);
   padding: 30rpx 30rpx 32rpx;
   margin-top: 24rpx;
-  box-shadow: 0 8rpx 26rpx rgba(29, 34, 28, 0.05);
+  box-shadow: var(--shadow-1, 0 8rpx 26rpx rgba(29, 34, 28, 0.05));
 }
 
 .block-title {
@@ -148,7 +148,7 @@
 
 .note {
   background: var(--surface-2, #FBF8F0);
-  border-radius: 20rpx;
+  border-radius: var(--r-md);
   padding: 22rpx 24rpx;
   margin-top: 20rpx;
 }
@@ -226,7 +226,7 @@
   justify-content: center;
   padding: 12rpx 0;
   margin: 0 8rpx;
-  border-radius: 22rpx;
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--ink-3, #6E7367);
   font-size: 21rpx;
