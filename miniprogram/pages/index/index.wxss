@@ -1002,8 +1002,10 @@
              ③ 页面顶部两层极淡径向光斑当纸纹，不引图片、不加包体积
    别的主题不受影响。
 */
-.theme-whale .page,
-.theme-whale-night .page {
+/* 根节点同时挂着 .page 和 theme 类，所以光斑要写成 .page.theme-xxx；
+   下面卡片之类的才是后代选择器 */
+.page.theme-whale,
+.page.theme-whale-night {
   background-image:
     radial-gradient(880rpx 560rpx at 4% -6%, var(--glow-a) 0%, rgba(0, 0, 0, 0) 62%),
     radial-gradient(740rpx 500rpx at 102% 2%, var(--glow-b) 0%, rgba(0, 0, 0, 0) 58%);
