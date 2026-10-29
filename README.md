@@ -31,8 +31,10 @@ nearby-food/
 ├── tools/
 │   ├── xlsx2json.py        # 金山表格 → JSON Lines
 │   ├── make-sync-payload.js# JSON → syncFoods 测试参数
-│   ├── foods.json          # 31 条当前数据
-│   └── images/             # 23 张图
+│   ├── apply-image-ids.js  # 图片 fileID 回填
+│   ├── foods.json          # 75 条当前数据
+│   ├── image-ids.json      # 记录ID → 云存储 fileID（已上传的图）
+│   └── images/             # 31 张图（本地导出，待上传云存储）
 └── _archive/               # 已废弃：submit / report 页面、addFood / reportFood 云函数
 ```
 
@@ -85,8 +87,10 @@ nearby-food/
 ### A. 没照片（最快，1 分钟）
 
 ```bash
-python3 tools/xlsx2json.py /mnt/d/AIcode/附近美食共享工作簿.xlsx \
+# 表格就放在仓库根目录（现在这份是「附近美食共享工作簿(2).xlsx」）
+python3 tools/xlsx2json.py "附近美食共享工作簿(2).xlsx" \
   -o tools/foods.json --extract-images tools/images --image-map tools/image-map.json
+node tools/apply-image-ids.js tools/image-ids.json   # 把已上传图片的 fileID 填回去
 node tools/make-sync-payload.js --only 0032
 ```
 
@@ -199,10 +203,14 @@ wx.chooseMedia({
 ## 已知数据问题（下次改表格时顺手修）
 
 - 表里「城市」列实际填的是区县（海淀 / 东城区），代码映射成 `district`，页面渲染「北京 · 海淀」
-- 「人均价格」是自由文本，8 条抽不出数字，只有 `priceText`
-- 8 条无图：0018 / 0022 / 0023 / 0027 / 0028 / 0029 / 0030 / 0031
-- 0022 胶东海鲜、0023 火旺达东北菜：除店名外基本全空，建议补全或删掉
-- 「推荐人」取值混乱（111 / 吃吃吃 / 玛恩纳合约冠军），建议统一成「本人 / 同学推荐 / 朋友推荐」
+- 「人均价格」是自由文本，13 条抽不出数字，只有 `priceText`
+- 52 条无图（其中 8 条本地已导出、还没传云存储）：0034 / 0035 / 0036 / 0037 / 0045 / 0049 / 0073 / 0074
+- 「菜系」有 25 条是空的或被填成「其他」，筛选里会挤成一大坨「其他」，建议补成真实菜系
+- 缺菜品名 4 条：0022 / 0023 / 0025 / 0072；缺推荐理由 4 条：0022 / 0023 / 0050 / 0072
+- 0022 胶东海鲜、0023 火旺达东北菜、0072 山河屯铁锅炖：基本只有店名，建议补全或删掉
+- 「记录ID」0046 在表里没补零（写成 `046`），导出时已归一成 `0046`，建议把表格单元格也改过来
+- 「最近核实日期」37 条空着，卡片不显示「已核实」；「推荐人」取值也还很杂（快乐大 / 111 / 吃吃吃）
+- `getFoods` 单次最多取 100 条（`safeLimit` 上限），到 100 条就得改分页
 
 ## 刻意没做
 

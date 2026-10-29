@@ -16,6 +16,7 @@
 - 空单元格不写入字段，绝不猜内容
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -77,7 +78,8 @@ DEFAULTS = {
     'reportCount': 0,
 }
 
-TODAY = '2026-10-20'
+# 没有「最近核实日期」的行，createdAt 用导出当天，避免写死一个越来越旧的日期
+TODAY = datetime.date.today().isoformat()
 CN_NUM = {'零': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5,
           '六': 6, '七': 7, '八': 8, '九': 9, '十': 10}
 
