@@ -42,6 +42,7 @@ page {
   /* 阴影：浅色主题用墨色低透明度，night 用纯黑加浓度，否则深底上看不见吸附边界 */
   --shadow-1: 0 8rpx 24rpx rgba(29, 34, 28, 0.05);
   --shadow-2: 0 12rpx 28rpx rgba(29, 34, 28, 0.08);
+  --accent-glow: rgba(53, 96, 63, 0.3);
 }
 
 .theme-rice {
@@ -70,6 +71,7 @@ page {
 
   --shadow-1: 0 8rpx 24rpx rgba(42, 36, 28, 0.05);
   --shadow-2: 0 12rpx 28rpx rgba(42, 36, 28, 0.08);
+  --accent-glow: rgba(166, 60, 43, 0.28);
 }
 
 .theme-bean {
@@ -98,6 +100,38 @@ page {
 
   --shadow-1: 0 8rpx 24rpx rgba(43, 36, 30, 0.05);
   --shadow-2: 0 12rpx 28rpx rgba(43, 36, 30, 0.08);
+  --accent-glow: rgba(122, 82, 48, 0.3);
+}
+
+/* 云鲸纸面 · 亮：米白纸 + 蓝墨，accent 用深湖蓝保证文字可读，
+   浅天蓝只出现在 accent-soft / 占位渐变里 */
+.theme-whale {
+  --bg: #FAF7EE;
+  --surface: #FFFEF9;
+  --surface-2: #F1F4EC;
+  --ink: #243746;
+  --ink-2: #40565D;
+  --ink-3: #536B6F;
+  --muted: #718692;
+  --muted-2: #A0ADB1;
+  --brand-muted: #7FB9D0;
+  --line: #E4E8E4;
+  --line-2: #EDF0EC;
+  --chip: #F3F3ED;
+  --img-bg: #EEF2EE;
+  --ph-a: #DEEFF4;
+  --ph-b: #E9F1E6;
+  --accent: #276A8C;
+  --accent-deep: #1C5470;
+  --accent-soft: #DEEFF4;
+  --on-accent: #FBFDFE;
+  --accent-2: #D89A5C;
+  --accent-2-deep: #8E5F2B;
+  --accent-2-soft: #FBF1E1;
+
+  --shadow-1: 0 8rpx 24rpx rgba(36, 55, 70, 0.08);
+  --shadow-2: 0 12rpx 28rpx rgba(36, 55, 70, 0.12);
+  --accent-glow: rgba(39, 106, 140, 0.3);
 }
 
 .theme-night {
@@ -126,6 +160,37 @@ page {
 
   --shadow-1: 0 8rpx 24rpx rgba(0, 0, 0, 0.38);
   --shadow-2: 0 12rpx 30rpx rgba(0, 0, 0, 0.5);
+  --accent-glow: rgba(127, 176, 138, 0.26);
+}
+
+/* 云鲸纸面 · 暗：暮蓝底 + 冷白字，accent 浅到可以直接当字色 */
+.theme-whale-night {
+  --bg: #273846;
+  --surface: #2C3F4D;
+  --surface-2: #334856;
+  --ink: #E4EDF2;
+  --ink-2: #B9C8D2;
+  --ink-3: #9CB2BF;
+  --muted: #87A0B2;
+  --muted-2: #5E7A90;
+  --brand-muted: #527E9D;
+  --line: #3A4E60;
+  --line-2: #33475A;
+  --chip: #31495D;
+  --img-bg: #2A3D4C;
+  --ph-a: #2E465F;
+  --ph-b: #2B4052;
+  --accent: #8FC4E0;
+  --accent-deep: #6BA9CB;
+  --accent-soft: #2D4C64;
+  --on-accent: #12242C;
+  --accent-2: #E0A45C;
+  --accent-2-deep: #E3AC6B;
+  --accent-2-soft: #3A3324;
+
+  --shadow-1: 0 8rpx 24rpx rgba(6, 16, 24, 0.42);
+  --shadow-2: 0 12rpx 30rpx rgba(6, 16, 24, 0.55);
+  --accent-glow: rgba(131, 188, 220, 0.26);
 }
 
 /* ===== 字体主题 ===== */

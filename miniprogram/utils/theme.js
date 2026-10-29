@@ -43,6 +43,24 @@ const THEMES = [
     bg: '#16181A',
     nav: '#202326',
     dark: true
+  },
+  {
+    id: 'whale',
+    name: '云白纸页',
+    desc: '冷调 · 蓝墨',
+    swatch: ['#FAF7EE', '#276A8C', '#D89A5C'],
+    bg: '#FAF7EE',
+    nav: '#FAF7EE',
+    dark: false
+  },
+  {
+    id: 'whale-night',
+    name: '暮蓝墨色',
+    desc: '夜间 · 冷调',
+    swatch: ['#273846', '#8FC4E0', '#E0A45C'],
+    bg: '#273846',
+    nav: '#2C3F4D',
+    dark: true
   }
 ];
 

@@ -170,7 +170,7 @@
   width: calc((100% - 12rpx) / 3);
   border-radius: var(--r-sm);
   background: var(--accent, #35603F);
-  box-shadow: 0 8rpx 20rpx rgba(53, 96, 63, 0.22);
+  box-shadow: 0 8rpx 20rpx var(--accent-glow, rgba(53, 96, 63, 0.22));
   transition: transform 0.24s cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
@@ -567,7 +567,7 @@
   border-radius: 999rpx;
   background: linear-gradient(135deg, var(--accent, #35603F), var(--accent-deep, #24402C));
   color: var(--on-accent, #FFFFFF);
-  box-shadow: 0 16rpx 38rpx rgba(53, 96, 63, 0.36);
+  box-shadow: 0 16rpx 38rpx var(--accent-glow, rgba(53, 96, 63, 0.36));
   z-index: 60;
   transition: transform 0.18s ease;
 }
@@ -776,7 +776,7 @@
 .btn.solid {
   background: linear-gradient(135deg, var(--accent, #35603F), var(--accent-deep, #24402C));
   color: var(--on-accent, #FFFFFF);
-  box-shadow: 0 10rpx 24rpx rgba(53, 96, 63, 0.26);
+  box-shadow: 0 10rpx 24rpx var(--accent-glow, rgba(53, 96, 63, 0.26));
 }
 
 /* ===== 外观设置滑层 ===== */
