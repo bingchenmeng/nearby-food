@@ -32,13 +32,42 @@ nearby-food/
 ├── tools/
 │   ├── xlsx2json.py        # 金山表格 → JSON Lines
 │   ├── build-miniprogram-data.js # JSON Lines → miniprogram/data/foods.js
-│   ├── make-sync-payload.js# JSON → syncFoods 测试参数
+│   ├── make-sync-payload.js# JSON → syncFoods 测试参数（生成 sync-payload.json）
 │   ├── apply-image-ids.js  # 图片 fileID 回填
-│   ├── foods.json          # 75 条当前数据
+│   ├── foods.json          # 75 条当前数据（唯一数据源，进版本库）
 │   ├── image-ids.json      # 记录ID → 云存储 fileID（已上传的图）
-│   └── images/             # 31 张图（本地导出，待上传云存储）
-└── _archive/               # 已废弃：submit / report 页面、addFood / reportFood 云函数
+│   └── images/             # 31 张原始图（不进版本库，见 .gitignore）
+├── _archive/               # 已废弃：submit / report 页面、addFood / reportFood 云函数
+└── 附近美食共享工作簿.xlsx  # 源表（不进版本库，各人自己放本地）
 ```
+
+**以下文件不进版本库**（`.gitignore` 里）：源表 xlsx、`tools/images/`、`tools/sync-payload.json`、`project.private.config.json`。仓库里只留「能生成它们的东西」——源表和原图体积 57MB，真正生效的图片在云存储；payload 是一条命令就能重新生成的中间产物。
+
+## 多人协作
+
+2–3 人够用的最小规则，别上重流程。
+
+**分支**：`master` 保护，不直推。改动走 `feat/xx`、`fix/xx`，当天合回。commit 前缀沿用现有的 `feat/fix/docs/style/data`。
+
+**每次提交前自己过一遍**：
+
+```bash
+node tools/build-miniprogram-data.js   # 数据有变动才需要
+```
+
+然后在微信开发者工具里点一次「编译」，能跑起来再 push。
+
+**数据只有一个入口**：`tools/foods.json`。谁改表格谁负责跑完整条链路，并且把 `tools/foods.json` 和 `miniprogram/data/foods.js` **一起提交**（生成物必须跟数据同一次提交，否则别人的编译结果和你的不一样）。两个人不要同时改数据文件，一人一天加店，另一人改样式。
+
+`miniprogram/data/foods.js` 按 `sourceRecordId` 固定排序，新增一条店只多一行 diff；展示顺序（最新优先）由 `miniprogram/pages/index/index.js` 在运行时排，不依赖文件行序。
+
+**云数据库只当图片索引**：小程序的内容来自包内 `data/foods.js`，云端 `foods` 集合只负责把 `imageFileID` 换成临时链接。**不要手动改云库内容**，否则会出现「有人看到 75 条、有人看到 31 条」。`syncFoods` 的 token 由一个人保管。
+
+**云函数部署**：没有 CI，改 `cloudfunctions/` 的人自己右键「上传并部署：云端安装依赖」，并在 PR 里写明「已部署」。改完别人拉代码不需要再做一次。
+
+**发版**：`git tag v1.3.0` 对应微信后台的版本号，出问题知道回滚到哪。
+
+**微信平台侧**（不在代码里但要办）：公众平台 → 管理 → 成员管理，加「开发者」（能上传代码）和「体验者」（只能扫码玩体验版）；上传后在后台「版本管理」里设为体验版，别互相发开发版二维码。AppSecret 只给一个人，不进仓库。
 
 ## 部署（一次性）
 

@@ -15,3 +15,16 @@ node_modules/
 
 # Python
 __pycache__/
+
+# 微信开发者工具的本机配置（每人的编译模式 / 调试基础库不同，共用必冲突）
+project.private.config.json
+
+# 源表与导出的原图：加起来 57MB，真源在本地共享目录 / 云存储，不进版本库
+附近美食共享工作簿*.xlsx
+tools/images/
+
+# 生成物：要粘进云函数的那份 payload，需要时 node tools/make-sync-payload.js 现场生成
+tools/sync-payload.json
+
+# 临时校验脚本
+tools/_*.js

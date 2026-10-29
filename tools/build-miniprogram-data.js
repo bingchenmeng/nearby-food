@@ -24,18 +24,21 @@ function readFoods() {
     .map(line => JSON.parse(line));
 }
 
-/** 与 getFoods 的排序保持一致：createdAt 倒序，同一时间按记录 ID 正序 */
-function sortFoods(foods) {
-  return foods.slice().sort((a, b) => {
-    const ta = String(a.createdAt || '');
-    const tb = String(b.createdAt || '');
-    if (ta !== tb) return ta < tb ? 1 : -1;
-    return String(a.sourceRecordId || '').localeCompare(String(b.sourceRecordId || ''));
-  });
+/**
+ * 按记录 ID 稳定排序输出。
+ *
+ * 为什么不按 createdAt：多人一起加店时，任何一条新记录的 createdAt 都会变，
+ * 按它排序会让整张表的行序跟着抖动，diff 一大片、还容易和别人的改动冲突。
+ * 按 sourceRecordId 排，新增一条店就只多一行。展示顺序由 index.js 在运行时决定。
+ */
+function sortById(foods) {
+  return foods.slice().sort((a, b) =>
+    String(a.sourceRecordId || '').localeCompare(String(b.sourceRecordId || ''))
+  );
 }
 
 function build() {
-  const foods = sortFoods(readFoods());
+  const foods = sortById(readFoods());
 
   if (!foods.length) {
     throw new Error('tools/foods.json 是空的，先跑 tools/xlsx2json.py');

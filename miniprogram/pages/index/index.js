@@ -240,6 +240,15 @@ Page({
         };
       });
 
+      // 展示顺序在这里定，不依赖 data/foods.js 里的行序：
+      // 那个文件按记录 ID 稳定排序输出，多人加数据时 diff 只有新增的那几行。
+      list.sort((a, b) => {
+        const ta = String(a.createdAt || '');
+        const tb = String(b.createdAt || '');
+        if (ta !== tb) return ta < tb ? 1 : -1;
+        return String(a._id || '').localeCompare(String(b._id || ''));
+      });
+
       const cuisines = this.buildCuisines(list);
       const activeCuisine = cuisines.includes(this.data.activeCuisine)
         ? this.data.activeCuisine
