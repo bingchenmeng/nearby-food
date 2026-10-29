@@ -267,7 +267,7 @@ wx.chooseMedia({
 
 ## 主题与字体（v3）
 
-页面根节点挂 `theme-xxx font-xxx`，配色全部走 CSS 变量（22 个 token，定义在 `app.wxss`），加主题只要多写一段 `.theme-新名字 { ... }`。
+页面根节点挂 `theme-xxx font-xxx`，配色全部走 CSS 变量（25 个 token，定义在 `app.wxss`），加主题只要多写一段 `.theme-新名字 { ... }`。
 
 | 主题 | 底色 | 强调色 | 说明 |
 | --- | --- | --- | --- |
@@ -275,12 +275,18 @@ wx.chooseMedia({
 | `rice` 宣纸朱砂 | #F7F1E4 | #A63C2B | 配宋体最好看 |
 | `bean` 豆浆焦糖 | #FAF6EF | #7A5230 | 暖色 |
 | `night` 夜宵墨黑 | #16181A | #7FB08A | 夜间，`--on-accent` 反色处理 |
+| `whale` 云白纸页 | #FAF7EE | #276A8C | 冷调 · 蓝墨 |
+| `whale-night` 暮蓝墨色 | #273846 | #8FC4E0 | 夜间 · 冷调 |
+
+`whale` / `whale-night` 是「云鲸纸面」那套：除了 22 个配色 token 外多三个 `--paper-edge` / `--glow-a` / `--glow-b`，在 `app.wxss` 和 `index.wxss` 末尾各有一段只挂在这两个主题下的「纸感」规则（双层阴影 + 四角不等圆角 + 顶部光斑），其它主题完全不受影响。因为 `accent` 在这套里有五处是当字色用的，所以取深湖蓝而不是浅天蓝——浅天蓝在米白底上对比度只有 2.6，读不了。
+
+预览（示意图，用 Pillow 按同款 token 画的，非真机截图）：`docs/theme-preview.png`，左亮右暗。
 
 字体只有两档：`sans`（黑体）/ `serif`（宋体，只作用于标题——hero、店名、详情标题、板块标题）。**正文永远黑体**，这是中文排版的常规做法，长段落用宋体在手机上读起来累。
 
 字体栈：`"Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif`。iOS 命中系统宋体，安卓多数机型没有宋体会退回 sans —— 这是平台的限制，不是 bug。要两端一致必须 `wx.loadFontFace` 加载云存储里的字体子集，几 MB，第一版不做。
 
-入口：首页右上角 `Aa` 按钮 → `pages/settings/settings`。偏好只存本机（`shiyu_theme` / `shiyu_font`），不同步。
+入口：首页右上角 `Aa` 按钮 → 首页内的设置弹层（`pages/settings` 是旧版遗留页，未在 `app.json` 注册，不用它）。偏好只存本机（`shiyu_theme` / `shiyu_font`），不同步。
 
 改主题时记得 `theme.apply(this)` 已经处理了导航栏颜色和窗口底色（`wx.setNavigationBarColor` + `wx.setBackgroundColor`），新增页面只需在 `onShow` 里调一次。
 
