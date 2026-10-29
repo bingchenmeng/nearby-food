@@ -76,9 +76,41 @@ function statMap() {
   return map;
 }
 
+/**
+ * 一次性迁移：早期收藏是按云端 _id 存的，现在页面统一拿 sourceRecordId 当 id。
+ * 传进来的云端记录同时带 _id 和 sourceRecordId，把旧 key 下的收藏搬到新 key，重复执行安全。
+ */
+function migrateLegacy(cloudFoods) {
+  if (!Array.isArray(cloudFoods) || !cloudFoods.length) return 0;
+
+  const all = readAll();
+  let moved = 0;
+
+  cloudFoods.forEach(item => {
+    const oldId = item && item._id;
+    const newId = item && item.sourceRecordId;
+    if (!oldId || !newId || oldId === newId) return;
+
+    ['want', 'been'].forEach(type => {
+      const idx = all[type].indexOf(oldId);
+      if (idx === -1) return;
+      all[type].splice(idx, 1);
+      if (all[type].indexOf(newId) === -1) all[type].push(newId);
+      moved += 1;
+    });
+  });
+
+  if (moved) {
+    writeAll(all);
+    console.log(`收藏已迁移 ${moved} 条到记录 ID`);
+  }
+  return moved;
+}
+
 module.exports = {
   KEY,
   readAll,
+  migrateLegacy,
   getState,
   toggle,
   counts,

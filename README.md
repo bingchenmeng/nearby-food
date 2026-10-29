@@ -22,6 +22,7 @@ nearby-food/
 ├── project.config.json
 ├── miniprogram/
 │   ├── app.js / app.json / app.wxss / sitemap.json
+│   ├── data/foods.js         # 内置数据（自动生成，页面内容以它为准）
 │   ├── utils/format.js       # 图片临时链接、标签拆分
 │   ├── utils/fav.js          # 想去 / 去过（本地 storage）
 │   └── pages/{index,detail}/
@@ -30,6 +31,7 @@ nearby-food/
 │   └── syncFoods/          # 表格同步（token 保护，仅维护者用）
 ├── tools/
 │   ├── xlsx2json.py        # 金山表格 → JSON Lines
+│   ├── build-miniprogram-data.js # JSON Lines → miniprogram/data/foods.js
 │   ├── make-sync-payload.js# JSON → syncFoods 测试参数
 │   ├── apply-image-ids.js  # 图片 fileID 回填
 │   ├── foods.json          # 75 条当前数据
@@ -70,6 +72,24 @@ nearby-food/
 个人主体在小程序后台「设置 → 基本设置 → 服务类目」里，只选**纯信息展示/工具类**的类目，
 不要选餐饮、点餐、生活服务交易这类需要资质的。只读展示 + 无支付，类目审核最容易过。
 
+## 改完表格 → 点编译（现在的常规流程）
+
+小程序的内容来自包内文件 `miniprogram/data/foods.js`，**不是云数据库**。
+所以改完表格只要跑三条命令，最后在微信开发者工具里点一次「编译」就生效：
+
+```bash
+python3 tools/xlsx2json.py "附近美食共享工作簿(2).xlsx" \
+  -o tools/foods.json --extract-images tools/images --image-map tools/image-map.json
+node tools/apply-image-ids.js tools/image-ids.json   # 已上传图片的 fileID 填回去
+node tools/build-miniprogram-data.js                 # 生成 miniprogram/data/foods.js
+```
+
+- 列表、搜索、筛选、抽卡、收藏全部立刻生效，**不用碰云数据库、不用粘 payload**
+- 图片仍走云存储：`getFoods` 现在只负责把 `imageFileID` 换成临时链接。没上传的图显示渐变占位，不影响其他内容
+- 云库同步（`syncFoods`）退居「可选」：只有想让旧版本小程序也看到新数据时才需要跑
+- 包会大一点：75 条约 55KB，离 2MB 主包上限还很远
+- 记录 ID 统一用表格里的「记录ID」，收藏和分享链接都按它走
+
 ## 新增一条美食（最常见的场景）
 
 先在金山表格最下面加一行，填这些字段（其余留空也行）：
@@ -91,10 +111,11 @@ nearby-food/
 python3 tools/xlsx2json.py "附近美食共享工作簿(2).xlsx" \
   -o tools/foods.json --extract-images tools/images --image-map tools/image-map.json
 node tools/apply-image-ids.js tools/image-ids.json   # 把已上传图片的 fileID 填回去
-node tools/make-sync-payload.js --only 0032
+node tools/build-miniprogram-data.js                # 编译即生效
 ```
 
-把 `tools/sync-payload.json` 粘进 `syncFoods` 测试里运行。页面会显示渐变占位块，不难看。
+点一次「编译」就能看到。想同步云库的话，再跑 `node tools/make-sync-payload.js --only 0032`，把
+`tools/sync-payload.json` 粘进 `syncFoods` 测试里执行。页面会显示渐变占位块，不难看。
 
 ### B. 有照片，不想折腾脚本
 
@@ -125,13 +146,15 @@ wx.chooseMedia({
 
 4. 把打印出来的 `{"0032.jpeg":"cloud://..."}` 合并进 `tools/image-ids.json`
 5. `node tools/apply-image-ids.js tools/image-ids.json`（自动回填 `foods.json`）
-6. `node tools/make-sync-payload.js --only 0032` → 粘进 `syncFoods` 测试里跑
+6. `node tools/build-miniprogram-data.js` → 点编译，图就出来了（想同步云库再加 `node tools/make-sync-payload.js --only 0032`）
 
 ### 修改 / 删除已有记录
 
-- **改**：表格里改完，`--only 记录ID` 只同步那一条，或者不带 `--only` 全量过一遍（幂等，不会重复）
-- **删**：表格里删掉那一行 → `node tools/make-sync-payload.js --mode replace` → 跑一次，多出来的记录会被下架（`status: hidden`，不是物理删除，随时能改回来）
-- **临时下架**：数据库里把那条的 `status` 改成 `hidden`
+- **改**：表格里改完 → `node tools/build-miniprogram-data.js` → 点编译。要同步云库再加 `--only 记录ID`
+- **删**：表格里删掉那一行 → 重新导出 + `node tools/build-miniprogram-data.js`（本地包直接少一条）；
+  云库要跟着下架就再跑 `node tools/make-sync-payload.js --mode replace`，多出来的记录置 `status: hidden`
+  （不是物理删除，随时能改回来）
+- **临时下架（只影响云库）**：数据库里把那条的 `status` 改成 `hidden`；本地包要下架就在表格里删行
 
 ### 常用小命令
 

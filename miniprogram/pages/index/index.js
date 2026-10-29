@@ -2,6 +2,7 @@ const { resolveCloudImageUrls } = require('../../utils/format');
 const fav = require('../../utils/fav');
 const theme = require('../../utils/theme');
 const font = require('../../utils/font');
+const LOCAL_FOODS = require('../../data/foods');
 
 const SEG_ORDER = ['all', 'want', 'been'];
 const FEATURED_COUNT = 3;
@@ -166,27 +167,46 @@ Page({
   async loadFoods() {
     this.setData({ loading: true });
 
+    // 内容以本地数据包为准：改完表格 → node tools/build-miniprogram-data.js → 点编译就能看到。
+    // 云端只做两件事：把 imageFileID 换成临时链接；把早期按 _id 存的收藏迁到记录 ID。
+    let cloudFoods = [];
+
     try {
       const res = await wx.cloud.callFunction({
         name: 'getFoods',
         data: { limit: 100 }
       });
+      cloudFoods = (res.result && res.result.foods) || [];
+      fav.migrateLegacy(cloudFoods);
+    } catch (e) {
+      console.warn('云端数据读取失败，仅用本地数据渲染（图片显示占位）', e);
+    }
 
-      const foods = (res.result && res.result.foods) || [];
-      const urlMap = await resolveCloudImageUrls(foods.map(item => item.imageFileID));
+    const cloudMap = {};
+    cloudFoods.forEach(item => {
+      if (item.sourceRecordId) cloudMap[item.sourceRecordId] = item;
+    });
+
+    try {
+      const source = LOCAL_FOODS.length ? LOCAL_FOODS : cloudFoods;
+      const urlMap = await resolveCloudImageUrls(source.map(item => item.imageFileID));
       const favMap = fav.statMap();
 
-      const list = foods.map(food => ({
-        ...food,
-        imageUrl: food.imageUrl || urlMap[food.imageFileID] || '',
-        priceText: food.priceText || '价格待补充',
-        priceLabel: buildPriceLabel(food),
-        reason: food.reason || '暂无推荐理由',
-        cuisine: food.cuisine || '其他',
-        soloFriendly: food.soloFriendly || '',
-        verificationStatus: food.verificationStatus || '待核实',
-        favState: favMap[food._id] || ''
-      }));
+      const list = source.map(food => {
+        const cloud = cloudMap[food.sourceRecordId] || {};
+        return {
+          ...food,
+          _id: food._id || cloud._id,
+          imageUrl: cloud.imageUrl || urlMap[food.imageFileID] || '',
+          priceText: food.priceText || '价格待补充',
+          priceLabel: buildPriceLabel(food),
+          reason: food.reason || '暂无推荐理由',
+          cuisine: food.cuisine || '其他',
+          soloFriendly: food.soloFriendly || '',
+          verificationStatus: food.verificationStatus || '待核实',
+          favState: favMap[food._id] || ''
+        };
+      });
 
       const cuisines = this.buildCuisines(list);
       const activeCuisine = cuisines.includes(this.data.activeCuisine)
@@ -209,7 +229,7 @@ Page({
     } catch (e) {
       console.error('加载美食失败', e);
       this.setData({ loading: false, foods: [], filteredFoods: [] });
-      wx.showToast({ title: '加载失败，请检查云环境', icon: 'none' });
+      wx.showToast({ title: '加载失败，请检查 data/foods.js', icon: 'none' });
     }
   },
 

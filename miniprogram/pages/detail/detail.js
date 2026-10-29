@@ -1,6 +1,13 @@
 const { resolveCloudImageUrls } = require('../../utils/format');
 const fav = require('../../utils/fav');
 const theme = require('../../utils/theme');
+const LOCAL_FOODS = require('../../data/foods');
+
+// 本地数据包按 _id（= sourceRecordId）建索引，详情页先查它
+const LOCAL_MAP = {};
+LOCAL_FOODS.forEach(item => {
+  if (item._id) LOCAL_MAP[item._id] = item;
+});
 
 Page({
   data: {
@@ -24,14 +31,25 @@ Page({
   async loadDetail() {
     if (!this.foodId) return;
 
+    const local = LOCAL_MAP[this.foodId] || null;
+    let cloudFood = null;
+
+    // 云端只用来补图片临时链接（以及兼容早期按云端 _id 分享出去的链接）
     try {
       const res = await wx.cloud.callFunction({
         name: 'getFoods',
         data: { id: this.foodId }
       });
+      cloudFood = (res.result && res.result.food) || null;
+    } catch (e) {
+      console.warn('云端详情读取失败，使用本地数据', e);
+    }
 
-      const food = res.result && res.result.food;
+    const food = local
+      ? Object.assign({}, local, { imageUrl: (cloudFood && cloudFood.imageUrl) || '' })
+      : cloudFood;
 
+    try {
       if (!food) {
         this.setData({ loading: false });
         wx.showToast({ title: '没有找到这条记录', icon: 'none' });
