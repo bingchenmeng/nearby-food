@@ -1,0 +1,9 @@
+{
+  "desc": "校园美食共享",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

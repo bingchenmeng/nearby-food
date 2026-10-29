@@ -1,0 +1,23 @@
+.intro {
+  margin: 12rpx 0 24rpx;
+}
+
+.label {
+  font-weight: 650;
+  margin: 20rpx 0 12rpx;
+}
+
+.radio-line {
+  display: block;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #EEEFE8;
+}
+
+.input {
+  background: #F7F7F3;
+  border-radius: 14rpx;
+  padding: 22rpx;
+  margin: 14rpx 0;
+  height: 180rpx;
+  width: auto;
+}

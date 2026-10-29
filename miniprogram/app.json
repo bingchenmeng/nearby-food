@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "附近美食",
+    "navigationBarBackgroundColor": "#F6F2E8",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F6F2E8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

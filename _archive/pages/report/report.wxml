@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="title">让这份清单更可靠</view>
+  <view class="muted intro">如果信息有误、图片不当或内容不真实，请告诉我们。</view>
+
+  <view class="card">
+    <view class="label">举报原因</view>
+
+    <radio-group bindchange="onReasonChange">
+      <label class="radio-line">
+        <radio value="信息不准确" checked="{{reason === '信息不准确'}}" />信息不准确
+      </label>
+      <label class="radio-line">
+        <radio value="疑似虚假评价" checked="{{reason === '疑似虚假评价'}}" />疑似虚假评价
+      </label>
+      <label class="radio-line">
+        <radio value="图片侵权或不当" checked="{{reason === '图片侵权或不当'}}" />图片侵权或不当
+      </label>
+      <label class="radio-line">
+        <radio value="其他" checked="{{reason === '其他'}}" />其他
+      </label>
+    </radio-group>
+
+    <view class="label">补充说明（选填）</view>
+    <textarea
+      class="input"
+      placeholder="请描述具体问题…"
+      value="{{description}}"
+      maxlength="1000"
+      bindinput="onDescriptionInput"
+    />
+  </view>
+
+  <button
+    class="button-primary"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="submitReport"
+  >提交举报</button>
+</view>

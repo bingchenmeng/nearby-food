@@ -1,0 +1,278 @@
+# nearby-food · 校园美食清单（只读版）
+
+微信原生小程序 + 云开发。**内容由维护者一个人整理，其他人只能看。**
+没有投稿、没有举报、没有评论 —— 用户侧只留一个搜索框，纯展示。
+
+> 为什么这么定：个人主体做 UGC（用户投稿）在审核上有风险，而只读展示类小程序不需要这些资质。
+> 代价是内容更新的活儿全在自己身上，所以下面配了一套「改表格 → 一键同步」的维护流程。
+
+## 用户侧有什么
+
+- 搜索（店名 / 菜品 / 菜系 / 口味 / 理由全文）
+- 菜系筛选（按现有数据自动生成）
+- 「想去 / 去过」本地收藏，首页可切 tab 只看自己的收藏（`wx.setStorageSync`，不上云）
+- 🎲 **今天吃啥**：从当前筛选结果里随机抽一家，可「再来一次」或直接进详情；弹层里能一键收藏
+- 分享给好友 / 分享到朋友圈（详情页底部有分享按钮，分享卡片带门店主图）
+- 骨架屏、下拉刷新、无图占位
+
+## 目录结构
+
+```
+nearby-food/
+├── project.config.json
+├── miniprogram/
+│   ├── app.js / app.json / app.wxss / sitemap.json
+│   ├── utils/format.js       # 图片临时链接、标签拆分
+│   ├── utils/fav.js          # 想去 / 去过（本地 storage）
+│   └── pages/{index,detail}/
+├── cloudfunctions/
+│   ├── getFoods/           # 列表 + 详情读取（唯一对用户开放的云函数）
+│   └── syncFoods/          # 表格同步（token 保护，仅维护者用）
+├── tools/
+│   ├── xlsx2json.py        # 金山表格 → JSON Lines
+│   ├── make-sync-payload.js# JSON → syncFoods 测试参数
+│   ├── foods.json          # 31 条当前数据
+│   └── images/             # 23 张图
+└── _archive/               # 已废弃：submit / report 页面、addFood / reportFood 云函数
+```
+
+## 部署（一次性）
+
+### 1. 云函数
+
+开发者工具里右键 `cloudfunctions/getFoods` 和 `syncFoods`，各选
+**「上传并部署：云端安装依赖」**。
+
+### 2. 删掉旧的三个云函数（重要）
+
+云开发控制台 → 云函数，删除：`addFood`、`reportFood`、`importFoods`。
+
+- `addFood` / `reportFood`：只读模式不需要，留着等于开着没人用的写入接口。
+- `importFoods`：**必须删**。它内嵌了旧数据并且带清库逻辑，留在线上是隐患。
+
+### 3. 数据库权限
+
+`foods` 集合 → 权限设置 → 自定义安全规则：
+
+```json
+{
+  "read": true,
+  "write": false
+}
+```
+
+客户端只读，写入只能走云函数（`syncFoods` 用服务端权限，不受这条规则限制）。
+
+### 4. 服务类目
+
+个人主体在小程序后台「设置 → 基本设置 → 服务类目」里，只选**纯信息展示/工具类**的类目，
+不要选餐饮、点餐、生活服务交易这类需要资质的。只读展示 + 无支付，类目审核最容易过。
+
+## 新增一条美食（最常见的场景）
+
+先在金山表格最下面加一行，填这些字段（其余留空也行）：
+
+| 必填 | 字段 | 说明 |
+| --- | --- | --- |
+| ✅ | 记录ID | 接着往下编，比如 `0032`。**不能和已有重复** |
+| ✅ | 店名 | |
+| ✅ | 推荐理由 | 卡片上显示的那段 |
+| 建议 | 菜品名 / 菜系 / 区县 / 人均价格 | 不填会显示「价格待补充」之类占位 |
+| 建议 | 最近核实日期 / 信息状态 | 「已核实」会让卡片显示 ✓ |
+
+然后按图片情况选一条路：
+
+### A. 没照片（最快，1 分钟）
+
+```bash
+python3 tools/xlsx2json.py /mnt/d/AIcode/附近美食共享工作簿.xlsx \
+  -o tools/foods.json --extract-images tools/images --image-map tools/image-map.json
+node tools/make-sync-payload.js --only 0032
+```
+
+把 `tools/sync-payload.json` 粘进 `syncFoods` 测试里运行。页面会显示渐变占位块，不难看。
+
+### B. 有照片，不想折腾脚本
+
+1. 开发者工具 → 云开发控制台 → **存储** → 上传到 `images/` 目录
+2. 点开文件，复制它的 **File ID**（`cloud://cloud1-.../images/0032.jpeg`）
+3. 控制台 → 数据库 → `foods` → 找到这条记录 → 把 File ID 粘进 `imageFileID` 字段
+
+### C. 有照片，且一次加好几条
+
+1. WPS 里把图插进表格的「图片」单元格
+2. 跑上面那条 `xlsx2json.py`，图会被导出成 `tools/images/0032.jpeg`
+3. 开发者工具 Console 里粘这段上传（一次最多 9 张，分几次选）：
+
+```js
+wx.chooseMedia({
+  count: 9, mediaType: ['image'], sourceType: ['album'],
+  success: async res => {
+    for (const f of res.tempFiles) {
+      const name = f.tempFilePath.split(/[\\/]/).pop();
+      try {
+        const r = await wx.cloud.uploadFile({ cloudPath: 'images/' + name, filePath: f.tempFilePath });
+        console.log(JSON.stringify({ [name]: r.fileID }));
+      } catch (e) { console.error('FAIL', name, e); }
+    }
+  }
+});
+```
+
+4. 把打印出来的 `{"0032.jpeg":"cloud://..."}` 合并进 `tools/image-ids.json`
+5. `node tools/apply-image-ids.js tools/image-ids.json`（自动回填 `foods.json`）
+6. `node tools/make-sync-payload.js --only 0032` → 粘进 `syncFoods` 测试里跑
+
+### 修改 / 删除已有记录
+
+- **改**：表格里改完，`--only 记录ID` 只同步那一条，或者不带 `--only` 全量过一遍（幂等，不会重复）
+- **删**：表格里删掉那一行 → `node tools/make-sync-payload.js --mode replace` → 跑一次，多出来的记录会被下架（`status: hidden`，不是物理删除，随时能改回来）
+- **临时下架**：数据库里把那条的 `status` 改成 `hidden`
+
+### 常用小命令
+
+```bash
+node tools/make-sync-payload.js --list     # 列出现有记录，看 ID 和有没有图
+node tools/make-sync-payload.js --dry-run  # 试运行，返回 stats 但不落库
+```
+
+## 同步机制说明（syncFoods 做了什么）
+
+`syncFoods` 收到 payload 后，逐条按 `sourceRecordId` 找数据库里的记录：
+找到就更新（图片 fileID 沿用已有的，除非 payload 里带了新的），没找到就新增。
+所以**同一份表格重复跑一百次也不会出现重复记录**。
+
+返回的 `stats` 长这样：
+
+```json
+{ "added": 0, "updated": 31, "unchanged": 0, "hidden": 0, "skipped": 0, "warn": 3 }
+```
+
+- `skipped`：连店名都没有的行，直接忽略
+- `warn`：有店名但缺菜品名（能同步，只是卡片上菜品行是空的）
+- `hidden`：只在 `mode: replace` 时出现，表格里已删掉的记录被下架
+- 同时跑两个 payload 不会互相覆盖，但别并行跑，容易撞车
+
+## 图片怎么进云存储
+
+WPS 的图是内嵌的（`=DISPIMG("ID_xxx",1)`），不是外链，只能先导出再上传。
+
+1. 开发者工具 **调试器 Console** 里粘贴（模拟器弹出选文件框，一次最多 9 张，分 3 次选完 `tools/images`）：
+
+```js
+wx.chooseMedia({
+  count: 9,
+  mediaType: ['image'],
+  sourceType: ['album'],
+  success: async res => {
+    for (const f of res.tempFiles) {
+      const name = f.tempFilePath.split(/[\\/]/).pop();
+      try {
+        const r = await wx.cloud.uploadFile({
+          cloudPath: 'images/' + name,
+          filePath: f.tempFilePath
+        });
+        console.log(JSON.stringify({ [name]: r.fileID }));
+      } catch (e) {
+        console.error('FAIL', name, e);
+      }
+    }
+  }
+});
+```
+
+2. Console 里打印的 `{"0001.jpeg":"cloud://..."}` 收进 `tools/image-ids.json`（合并成一个大对象）。
+3. 回填：`node tools/apply-image-ids.js tools/image-ids.json`。
+4. 走上面的「日常维护流程」第 4 步同步。
+
+> 注意：云存储目录是 `images/`，早前文档里写的 `food-images/` 是笔误，别再用。
+
+## 验收清单
+
+- [ ] 首页能加载、搜索能命中、菜系筛选生效
+- [ ] 卡片点进详情，图片正常显示（云函数返回临时链接）
+- [ ] 首页和详情页**没有任何输入框、按钮**（除搜索框）
+- [ ] 真机上打开首页无报错
+- [ ] `addFood` / `reportFood` / `importFoods` 在控制台已删除
+- [ ] `syncFoods` 用 dryRun 跑一遍，数字对得上再正式跑
+
+## 已知数据问题（下次改表格时顺手修）
+
+- 表里「城市」列实际填的是区县（海淀 / 东城区），代码映射成 `district`，页面渲染「北京 · 海淀」
+- 「人均价格」是自由文本，8 条抽不出数字，只有 `priceText`
+- 8 条无图：0018 / 0022 / 0023 / 0027 / 0028 / 0029 / 0030 / 0031
+- 0022 胶东海鲜、0023 火旺达东北菜：除店名外基本全空，建议补全或删掉
+- 「推荐人」取值混乱（111 / 吃吃吃 / 玛恩纳合约冠军），建议统一成「本人 / 同学推荐 / 朋友推荐」
+
+## 刻意没做
+
+- 用户投稿、举报、评论、评分（只读模式的代价，也是过审的保障）
+- 地图 / 导航（要位置授权 + 类目支持；想做的话表格加经纬度两列 + `wx.openLocation` 即可）
+- 商家合作、付费推广
+
+## 后续演进
+
+当前一行 = 一家门店的一道推荐菜。要做「一家店多道菜」时，再拆 `restaurants` / `dishes` 两个集合。
+
+## 视觉与交互（v2 打磨）
+
+**布局**：前 3 条（`featuredCount`）用大图「精选卡」——图片全幅 + 底部压暗 + 白色店名浮在图上；第 4 条起用紧凑行卡（176rpx 方图 + 右侧信息），长列表滑动效率明显更高。
+
+**配色**：米色底 `#F6F2E8` / 墨绿 `#35603F` / 霁黄 `#B9762F` / 墨字 `#1D221C`。全局色值都写死在 wxss 里，没有用 CSS 变量（Skyline 渲染器对变量支持不稳）。
+
+**品牌**：`assets/` 里放了 4 个 SVG（碗+筷子 logo、空碗插画、放大镜、心形），全部 base64 内联进 wxss 的 `background-image` —— 小程序 `<image>` 对 svg 支持不一致，base64 是唯一稳的写法。
+
+**动效**：
+- 抽卡：点「吃啥」先把弹层推上来，然后 62ms 一轮快速轮播店名（图轻微模糊 + 标题半透明），11 轮后减速停住 + 中震动
+- 入场：卡片 `cardIn`（位移 + 淡入），图片 `imgIn`（模糊 + 降饱和 → 清晰），前 3 条按 `index * 60ms` 错开
+- 按压：`hover-class="pressed"`，scale 0.978，90ms
+- 收藏：心形 `scale(1)→1.28→0.94→1` 弹一下
+- 数字：首次进入统计条从 0 滚到实际条数
+- 吸顶：滚动超过 170rpx 后顶部大标题收起，吸顶区出现迷你标题 + 阴影
+
+**长按卡片**可以唤起快捷菜单（想去 / 去过 / 取消标记），不用进详情。
+
+**预览图**：`/home/ice/.openclaw/workspace/preview/shiyu-home-v2.png`（首页）、`shiyu-sheet-v2.png`（抽卡弹层）。用 Chrome 无头渲染的近似稿，字体和安全区和真机略有差异。
+
+## 主题与字体（v3）
+
+页面根节点挂 `theme-xxx font-xxx`，配色全部走 CSS 变量（22 个 token，定义在 `app.wxss`），加主题只要多写一段 `.theme-新名字 { ... }`。
+
+| 主题 | 底色 | 强调色 | 说明 |
+| --- | --- | --- | --- |
+| `moss` 米白墨绿 | #F6F2E8 | #35603F | 默认 |
+| `rice` 宣纸朱砂 | #F7F1E4 | #A63C2B | 配宋体最好看 |
+| `bean` 豆浆焦糖 | #FAF6EF | #7A5230 | 暖色 |
+| `night` 夜宵墨黑 | #16181A | #7FB08A | 夜间，`--on-accent` 反色处理 |
+
+字体只有两档：`sans`（黑体）/ `serif`（宋体，只作用于标题——hero、店名、详情标题、板块标题）。**正文永远黑体**，这是中文排版的常规做法，长段落用宋体在手机上读起来累。
+
+字体栈：`"Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif`。iOS 命中系统宋体，安卓多数机型没有宋体会退回 sans —— 这是平台的限制，不是 bug。要两端一致必须 `wx.loadFontFace` 加载云存储里的字体子集，几 MB，第一版不做。
+
+入口：首页右上角 `Aa` 按钮 → `pages/settings/settings`。偏好只存本机（`shiyu_theme` / `shiyu_font`），不同步。
+
+改主题时记得 `theme.apply(this)` 已经处理了导航栏颜色和窗口底色（`wx.setNavigationBarColor` + `wx.setBackgroundColor`），新增页面只需在 `onShow` 里调一次。
+
+## 宋体：按需下载（v4）
+
+小程序主包有 2MB 限制，1.3MB 的字体塞进去所有人都得下。所以做成「想用的人点一下下载」。
+
+- 字体文件：`tools/fonts/serif-subset.woff2`（1.3MB，思源宋体 SC 可变字体按 `wght=600` 实例化后子集化）
+- 授权：SIL OFL 1.1，可自由分发（版权行 `© 2017-2022 Adobe`）
+- 覆盖：GB2312 一二级 6763 字 + ASCII + 常用标点 + 数据里出现的全部字符，共 7171 字
+- 字体族名：`FoodSerif`，CSS 里排在系统衬线之前，没加载成功会自动退回系统宋体/黑体
+
+### 上线前要做的两步
+
+1. 云开发控制台 → 存储 → 建 `fonts/` 目录 → 上传 `tools/fonts/serif-subset.woff2`
+   （上传后的 fileID 必须是 `cloud://cloud1-d7gf7iqage0a21941.636c-cloud1-d7gf7iqage0a21941-1511111577/fonts/serif-subset.woff2`，路径不对的话改 `utils/font.js` 和 `cloudfunctions/getFoods/index.js` 里的 `FONT_FILE_ID`）
+2. 重新部署 `getFoods`（新增了 `{ font: true }` 分支，用管理员身份取字体临时链接）
+
+### 取链接的两条路
+
+`utils/font.js` 先试客户端 `wx.cloud.getTempFileURL`（存储权限为「所有用户可读」时才通），
+失败就退回云函数 `getFoods { font: true }`。URL 缓存 90 分钟，避免每次进设置页都重新解析。
+
+### 失败兜底
+
+下载失败不阻塞使用：toast 提示「下载失败，先退回黑体」，字体设置自动回到 `sans`。

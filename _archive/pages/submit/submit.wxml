@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="title">分享你吃过的好东西</view>
+  <view class="muted intro">真实体验最有用，不确定的信息可以留空。</view>
+
+  <view class="card">
+    <view class="label">餐厅名称 *</view>
+    <input class="input" data-field="restaurantName" value="{{form.restaurantName}}" bindinput="onInput" placeholder="餐厅全名" />
+
+    <view class="label">推荐菜品 *</view>
+    <input class="input" data-field="dishName" value="{{form.dishName}}" bindinput="onInput" placeholder="具体推荐的菜品" />
+
+    <view class="label">城市</view>
+    <input class="input" data-field="city" value="{{form.city}}" bindinput="onInput" placeholder="例如：北京" />
+
+    <view class="label">区域 / 商圈</view>
+    <input class="input" data-field="district" value="{{form.district}}" bindinput="onInput" placeholder="例如：海淀 · 学院路" />
+
+    <view class="label">菜系</view>
+    <picker mode="selector" range="{{cuisines}}" bindchange="onCuisineChange">
+      <view class="input">{{form.cuisine}}</view>
+    </picker>
+
+    <view class="label">人均价格（元）</view>
+    <input class="input" type="digit" data-field="priceValue" value="{{form.priceValue}}" bindinput="onInput" placeholder="不知道可以不填" />
+
+    <view class="label">口味标签</view>
+    <input class="input" data-field="tasteTagsText" value="{{form.tasteTagsText}}" bindinput="onInput" placeholder="例如：清淡、奶香、下饭" />
+
+    <view class="label">推荐理由 *</view>
+    <textarea class="input" data-field="reason" value="{{form.reason}}" bindinput="onInput" placeholder="哪道菜好吃？为什么值得来？" maxlength="1000" />
+
+    <view class="label">就餐环境</view>
+    <textarea class="input" data-field="environment" value="{{form.environment}}" bindinput="onInput" placeholder="排队、座位、是否适合一个人…" maxlength="1000" />
+
+    <view class="label">注意事项</view>
+    <textarea class="input" data-field="notes" value="{{form.notes}}" bindinput="onInput" placeholder="额外收费、茶水费、营业时间等" maxlength="1000" />
+
+    <view class="label">真实照片（选填）</view>
+    <image wx:if="{{localImage}}" class="preview" src="{{localImage}}" mode="aspectFill" />
+    <button bindtap="chooseImage">{{localImage ? '重新选择照片' : '选择照片'}}</button>
+    <button wx:if="{{localImage}}" class="text-button" bindtap="removeImage">移除照片</button>
+  </view>
+
+  <view class="notice">
+    提交后需要人工审核，通过后会出现在首页（一般 1 天内）。
+    请确保内容来自真实体验；不确定的信息可以留空，别编。
+  </view>
+
+  <button
+    class="button-primary"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="submit"
+  >提交审核</button>
+</view>

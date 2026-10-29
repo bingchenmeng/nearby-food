@@ -1,0 +1,186 @@
+page {
+  background: #F6F2E8;
+  color: #1D221C;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 主题变量 =====
+   页面根节点挂 theme-xxx font-xxx，所有颜色走变量，
+   加主题只需要在这里多一段 .theme- 开头的声明。
+*/
+.theme-moss {
+  --bg: #F6F2E8;
+  --surface: #FFFFFF;
+  --surface-2: #FBF8F0;
+  --ink: #1D221C;
+  --ink-2: #3B423A;
+  --ink-3: #6E7367;
+  --muted: #8B9086;
+  --muted-2: #A6AC9F;
+  --brand-muted: #8A9A83;
+  --line: #E2DCCD;
+  --line-2: #EDE7D8;
+  --chip: #F3EFE3;
+  --img-bg: #EFEADF;
+  --ph-a: #E7E9DA;
+  --ph-b: #F4E6D2;
+  --accent: #35603F;
+  --accent-deep: #24402C;
+  --accent-soft: #E7EFE6;
+  --on-accent: #FFFFFF;
+  --accent-2: #B9762F;
+  --accent-2-deep: #A8703A;
+  --accent-2-soft: #F9EFE0;
+}
+
+.theme-rice {
+  --bg: #F7F1E4;
+  --surface: #FFFDF8;
+  --surface-2: #FBF6EA;
+  --ink: #2A241C;
+  --ink-2: #463D31;
+  --ink-3: #6B6153;
+  --muted: #8D8475;
+  --muted-2: #B0A695;
+  --brand-muted: #9C8A6B;
+  --line: #E6D9BF;
+  --line-2: #EFE4CE;
+  --chip: #F1E9D8;
+  --img-bg: #EFE5D2;
+  --ph-a: #EADFC8;
+  --ph-b: #F3E3C9;
+  --accent: #A63C2B;
+  --accent-deep: #7E2A1E;
+  --accent-soft: #F6E2DC;
+  --on-accent: #FFF8F2;
+  --accent-2: #8C6A3F;
+  --accent-2-deep: #6E5130;
+  --accent-2-soft: #F7EBD8;
+}
+
+.theme-bean {
+  --bg: #FAF6EF;
+  --surface: #FFFFFF;
+  --surface-2: #FBF5EA;
+  --ink: #2B241E;
+  --ink-2: #4A4034;
+  --ink-3: #6F6355;
+  --muted: #8F8577;
+  --muted-2: #B2A896;
+  --brand-muted: #9C8A72;
+  --line: #E7DCC8;
+  --line-2: #EFE6D6;
+  --chip: #F2EADB;
+  --img-bg: #EDE4D3;
+  --ph-a: #E9DFC9;
+  --ph-b: #F3E4CB;
+  --accent: #7A5230;
+  --accent-deep: #563718;
+  --accent-soft: #F2E6D5;
+  --on-accent: #FFFFFF;
+  --accent-2: #C08A3E;
+  --accent-2-deep: #9A6B28;
+  --accent-2-soft: #FBF0DC;
+}
+
+.theme-night {
+  --bg: #16181A;
+  --surface: #202326;
+  --surface-2: #1B1E21;
+  --ink: #EDEBE6;
+  --ink-2: #C9C6BD;
+  --ink-3: #A5A29A;
+  --muted: #8E8B82;
+  --muted-2: #6E6B64;
+  --brand-muted: #8FA88F;
+  --line: #2C3034;
+  --line-2: #2A2E31;
+  --chip: #262A2E;
+  --img-bg: #1B1E21;
+  --ph-a: #23272A;
+  --ph-b: #2E2A24;
+  --accent: #7FB08A;
+  --accent-deep: #4F7A5C;
+  --accent-soft: #26332A;
+  --on-accent: #12201A;
+  --accent-2: #E0A45C;
+  --accent-2-deep: #C98B45;
+  --accent-2-soft: #322A20;
+}
+
+/* ===== 字体主题 ===== */
+.font-serif .hero-title,
+.font-serif .feat-name,
+.font-serif .row-name,
+.font-serif .sheet-title,
+.font-serif .page-title,
+.font-serif .block-title,
+.font-serif .empty-title,
+.font-serif .section-title {
+  font-family: "FoodSerif", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  letter-spacing: 1rpx;
+}
+
+.font-serif .hero-title {
+  font-weight: 800;
+}
+
+.font-serif .feat-name,
+.font-serif .row-name,
+.font-serif .sheet-title {
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+/* ===== 页面容器 ===== */
+.app {
+  background: var(--bg, #F6F2E8);
+  min-height: 100vh;
+  color: var(--ink, #1D221C);
+}
+
+.container {
+  padding: 28rpx;
+}
+
+.muted {
+  color: var(--muted, #8B9086);
+  font-size: 24rpx;
+}
+
+.card {
+  background: var(--surface, #FFFFFF);
+  border-radius: 30rpx;
+  padding: 26rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 8rpx 26rpx rgba(29, 34, 28, 0.05);
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 750;
+  color: var(--ink, #1D221C);
+}
+
+.tag {
+  display: inline-block;
+  padding: 9rpx 20rpx;
+  margin: 8rpx 10rpx 0 0;
+  border-radius: 999rpx;
+  background: var(--chip, #F3EFE3);
+  color: var(--ink-3, #6E7367);
+  font-size: 22rpx;
+  line-height: 1.3;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--accent, #35603F), var(--accent-deep, #24402C));
+  color: var(--on-accent, #FFFFFF);
+  border-radius: 999rpx;
+}
+
+button::after {
+  border: none;
+}

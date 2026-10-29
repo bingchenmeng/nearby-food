@@ -1,0 +1,44 @@
+.intro {
+  margin: 12rpx 0 24rpx;
+}
+
+.label {
+  font-weight: 650;
+  margin-top: 20rpx;
+  font-size: 25rpx;
+}
+
+.input {
+  background: #F7F7F3;
+  border-radius: 14rpx;
+  padding: 22rpx;
+  margin: 14rpx 0;
+  font-size: 27rpx;
+}
+
+textarea.input {
+  width: auto;
+  height: 160rpx;
+  min-height: 160rpx;
+}
+
+.preview {
+  width: 240rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  margin: 16rpx 0;
+  display: block;
+}
+
+.text-button {
+  background: transparent;
+  color: #777B70;
+  font-size: 24rpx;
+}
+
+.notice {
+  color: #777B70;
+  font-size: 22rpx;
+  line-height: 1.7;
+  margin: 24rpx 4rpx;
+}
