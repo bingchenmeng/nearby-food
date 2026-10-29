@@ -1,6 +1,6 @@
 <view class="page app {{themeClass}}">
   <!-- 顶部 -->
-  <view class="hero {{heroMini ? 'ministate' : ''}}">
+  <view class="hero">
     <view class="brand">
       <view class="brand-mark"></view>
       <text class="eyebrow">USTB · FOOD NOTES</text>
@@ -28,13 +28,8 @@
     </view>
   </view>
 
-  <!-- 吸顶操作区 -->
-  <view class="sticky {{heroMini ? 'at-top' : ''}}">
-    <view class="mini-head">
-      <view class="brand-mark tiny"></view>
-      <text class="mini-title">干饭地图</text>
-    </view>
-
+  <!-- 吸顶操作区：高度恒定，滚动时只加阴影，避免吸附瞬间整页重排 -->
+  <view class="sticky {{pinned ? 'at-top' : ''}}">
     <view class="search">
       <text class="search-icon">⌕</text>
       <input
@@ -71,8 +66,8 @@
     <text class="section-count">{{filteredFoods.length}} 条</text>
   </view>
 
-  <!-- 加载中 -->
-  <view wx:if="{{loading}}" class="skeleton-wrap">
+  <!-- 加载中：只在首屏没数据时占位，下拉刷新时保留旧列表，避免页面高度突然变化 -->
+  <view wx:if="{{loading && !foods.length}}" class="skeleton-wrap">
     <view class="skeleton" wx:for="{{[1,2]}}" wx:key="*this">
       <view class="sk-img"></view>
       <view class="sk-line w70"></view>

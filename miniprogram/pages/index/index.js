@@ -38,7 +38,7 @@ Page({
     fontReady: false,
     downloading: false,
     fontSize: font.sizeLabel,
-    heroMini: false,
+    pinned: false,
     featuredCount: FEATURED_COUNT,
 
     randomVisible: false,
@@ -147,15 +147,17 @@ Page({
     }
   },
 
-  // 页面滚动：顶部大标题收成小标题
+  // 页面滚动：只切一个阴影状态。
+  // 注意别再让它改高度 —— 以前这里是「大标题折叠」，折叠会让文档高度瞬间少一屏，
+  // 吸顶区跟着弹上弹下，就是下拉时的抖动来源。
   onPageScroll(e) {
     const top = e.scrollTop;
-    const mini = this.data.heroMini;
+    const pinned = this.data.pinned;
 
-    if (!mini && top > 170) {
-      this.setData({ heroMini: true });
-    } else if (mini && top < 110) {
-      this.setData({ heroMini: false });
+    if (!pinned && top > 170) {
+      this.setData({ pinned: true });
+    } else if (pinned && top < 110) {
+      this.setData({ pinned: false });
     }
   },
 
@@ -165,7 +167,8 @@ Page({
   },
 
   async loadFoods() {
-    this.setData({ loading: true });
+    // 只有首屏没数据时才显示骨架屏；下拉刷新保留旧列表，页面高度不会突然变化
+    this.setData({ loading: !this.data.foods.length });
 
     // 内容以本地数据包为准：改完表格 → node tools/build-miniprogram-data.js → 点编译就能看到。
     // 云端只做两件事：把 imageFileID 换成临时链接；把早期按 _id 存的收藏迁到记录 ID。
