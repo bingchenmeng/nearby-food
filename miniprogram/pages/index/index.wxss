@@ -323,6 +323,6 @@
 
 .sheet-result-label{font-size:30rpx;font-weight:700;margin-bottom:24rpx;}.sheet-media{height:300rpx;}.photo-empty{font-size:24rpx;color:var(--ink-3);}.sheet-title{font-size:38rpx;}.sheet-title,.sheet-media{animation:none;}
 
-.heading-row{position:relative;align-items:flex-start;}.settings-btn{position:absolute;right:0;top:70rpx;margin:0;}.row-img{height:190rpx;}
+.heading-row{position:relative;align-items:flex-start;}.settings-btn{position:absolute;right:0;top:70rpx;margin:0;}
 
 .nav-safe{position:fixed;top:0;left:0;right:0;height:calc(var(--status-top,24px) + 44px);background:var(--bg);z-index:19;pointer-events:none;}.hero{position:relative;z-index:20;}.sticky{top:calc(var(--status-top,24px) + 44px);}

@@ -1,0 +1,78 @@
+{
+  "checkedAt": "2026-10-30",
+  "round": 1,
+  "supersededBy": "location-research-dianping-20261030.json；当前汇总见店铺位置核查与待确认清单_20261030.md，第一轮候选结论不再单独代表最终状态。",
+  "baseline": "08079aeddc4b3681abdd625e819931c2eacc77ab",
+  "coordinateSystem": "gcj02",
+  "coordinateReference": "https://lbs.amap.com/api/javascript-api-v2/guide/abc/basetype",
+  "scope": "公开地图门店资料核对，不代表现场核实、营业状态保证或真机导航验收。未修改原有 verifiedAt / verificationStatus。",
+  "confirmed": [
+    {
+      "id": "0006", "locationName": "笔记安顺夺夺粉火锅(健德门店)",
+      "address": "北京市朝阳区健翔山庄底商", "latitude": 39.980905, "longitude": 116.380852,
+      "url": "https://ditu.amap.com/place/B0KRCD6CBJ",
+      "basis": "品牌、健德门分店与原记录一致。原 district 写海淀，地图标为朝阳，保留原字段并列出差异供复核。"
+    },
+    {
+      "id": "0016", "locationName": "五道双马·双马餐厅(五道口店)",
+      "address": "北京市海淀区东王庄小区33号楼108（彭姐麻辣烫旁边）", "latitude": 39.999509, "longitude": 116.340351,
+      "url": "https://www.amap.com/place/B0FFHW5JUV",
+      "basis": "双马餐厅品牌、五道口分店与原记录一致；未将另一个未写分店的外卖记录0030自动归入本店。"
+    },
+    {
+      "id": "0043", "locationName": "山之川铁板烧自助(亚运村店)",
+      "address": "北京市朝阳区亚运村大屯路慧忠里201号楼首层", "latitude": 40.002202, "longitude": 116.404069,
+      "url": "https://ditu.amap.com/place/B0FFFV0ID5",
+      "basis": "完整品牌名与原记录明确填写的亚运村区域对应地图亚运村店。"
+    },
+    {
+      "id": "0058", "locationName": "香港狮子山下·粤菜餐厅(北京三里屯总店)",
+      "address": "北京市朝阳区南三里屯路工体北路4号院里（洲际酒店对面近凯富酒店）", "latitude": 39.931838, "longitude": 116.456112,
+      "url": "https://www.amap.com/place/B000A7QC5O",
+      "basis": "品牌、城市、三里屯总店与原记录一致。"
+    },
+    {
+      "id": "0060", "locationName": "熊太婆·老武汉小吃(苏州街店)",
+      "address": "北京市海淀区海淀大街25号", "latitude": 39.982562, "longitude": 116.307864,
+      "url": "https://ditu.amap.com/place/B0LBYHQLEB",
+      "basis": "品牌、苏州街分店与原记录一致，地址与坐标来自同一地图门店结果。"
+    },
+    {
+      "id": "0064", "locationName": "嬲塞de湘菜馆(五道口店)",
+      "address": "北京市海淀区成府路29号（五道口地铁站A北口步行180米）", "latitude": 39.993577, "longitude": 116.338801,
+      "url": "https://www.amap.com/place/B0KG349KCO",
+      "basis": "品牌、五道口分店与原记录一致。"
+    },
+    {
+      "id": "0069", "locationName": "金谷园饺子馆(北邮总店)",
+      "address": "北京市海淀区杏坛路与师大北路交叉口北120米", "latitude": 39.966244, "longitude": 116.360593,
+      "url": "https://www.amap.com/place/B0ID5SO8TA",
+      "basis": "明确按原店名的北邮总店匹配，未将 district 中并列的五道口当作分店。官网地址为杏坛路文教产业园K座南2层，供到店找楼层参考。",
+      "additionalUrl": "https://jinguyuan.cloud/"
+    },
+    {
+      "id": "0071", "locationName": "湘味星厨",
+      "address": "北京市海淀区学院路20号院石油共生大院1", "latitude": 39.997293, "longitude": 116.354127,
+      "url": "https://ditu.amap.com/place/B0H6SBWLDP",
+      "basis": "品牌名、学院路及原记录明确填写的石油大院三项一致。"
+    }
+  ],
+  "candidates": [
+    {"id":"0001","reason":"找到五道口店，但原记录仅写品牌和海淀，缺少能独立锁定分店的信息。","url":"https://www.amap.com/place/B0L3OCY9DU"},
+    {"id":"0004","reason":"检索到天坛店，和原记录海淀不符，不能采用。","url":"https://www.amap.com/place/B0K0TO29BM"},
+    {"id":"0009","reason":"检索到清河万象汇F5地址线索，但未取得可核实的本店GCJ-02坐标；不能用商场中心坐标替代。","url":"https://www.chualamdimsum.com/services.html"},
+    {"id":"0022","reason":"检索到北太平庄店，但原记录明确写学院南路店，分店不符。","url":"https://www.amap.com/place/B000A8UUG3"},
+    {"id":"0028","reason":"找到SOHO尚都店，但原记录只写品牌和朝阳区，仍需确认分店。","url":"https://www.amap.com/place/B0J6GZIHCV"},
+    {"id":"0029","reason":"找到腊罗巴云南菜皂君西里店，与原记录腊罗八存在字形差异，需确认是否同店。","url":"https://www.amap.com/place/B0FFH135RG"},
+    {"id":"0030","reason":"未注明外卖分店；可能与0016相关，不能直接复制其坐标。","url":"https://www.amap.com/place/B0FFHW5JUV"},
+    {"id":"0031","reason":"检索到798店，但原记录为1733街区，分店不符。","url":"https://ditu.amap.com/place/B0KDHDKTUB"},
+    {"id":"0036","reason":"找到香猪坊望京二店，但原记录只写望京站周边，需要确认具体分店。","url":"https://www.amap.com/place/B000A853AY"},
+    {"id":"0040","reason":"找到王府井银泰in88店，原记录仅写王府井，尚缺具体商场或门牌确认。","url":"https://www.amap.com/place/B0KK062MJ0"},
+    {"id":"0042","reason":"检索到亚运村店，与原记录五道口不符，不能采用。","url":"https://www.amap.com/place/B0HRU7GX88"},
+    {"id":"0044","reason":"北京旅游网有王庄路33号楼地址，但另有早年东王庄10号楼资料，未核实当前地图坐标。","url":"https://www.visitbeijing.com.cn/article/4EFsgv03nrr"},
+    {"id":"0045","reason":"官网明确五道口东源大厦4层，但没有取得本店可核实GCJ-02坐标。","url":"https://jinguyuan.cloud/"},
+    {"id":"0046","reason":"有北航店、望花路店等候选，原记录没有分店，不能仅按离学校近猜选。","url":"https://www.amap.com/place/B0J0SZDHI6"},
+    {"id":"0059","reason":"检索到三里屯店，但原记录写中关村，存在地点冲突。","url":"https://www.amap.com/place/B0HU7KWCH4"},
+    {"id":"0073","reason":"原记录允许新街口总店或和平街店，尚未指定目的地；搜到新街口二店也不能替代总店。","url":"https://ditu.amap.com/place/B000A809CA"}
+  ]
+}

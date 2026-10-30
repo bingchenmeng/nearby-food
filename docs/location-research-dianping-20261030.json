@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-10-30",
+  "round": 2,
+  "method": "按原店名括号内分店优先检索大众点评公开索引，使用品牌官网、地图和北京旅游网等交叉核对。大众点评浏览器详情跳转验证中心，没有绕过验证。其他商户附近列表的地址未当作目标餐厅地址。",
+  "confirmed": [
+    {
+      "id": "0010", "locationName": "M·B墨西哥餐厅(五道口店)",
+      "address": "北京市海淀区成府路华清嘉园东区12号楼底商",
+      "latitude": 39.991854, "longitude": 116.336966,
+      "url": "https://www.dianping.com/shop/H6lbXyCsRKcianv8/photos",
+      "addressUrl": "https://www.mexcham.org/cn/在中国的墨西哥餐厅/",
+      "coordinateSource": {"type":"BD09MC","point":[12951451.60,4837859.41],"uid":"94d353e4b3388441ede4a516","meaning":"百度公开路线链接en目的地，名称明确为M·B墨西哥餐厅(五道口店)，并非sn起点或地图视图中心。"},
+      "coordinateUrl": "https://map.baidu.com/mobile/webapp/search/search/qt%3Dbt%26sn%3D1%24%244007271d09ff38a6d8ecedba%24%2412980639.92%2C4828153.80%24%24%E5%8C%97%E4%BA%AC%E4%BD%B3%E6%9D%B0%E6%97%AD%E7%94%B5%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8C%97%E4%BA%AC%E6%9C%9D%E9%98%B3%E5%88%86%E5%85%AC%E5%8F%B8%24%24%26en%3D1%24%2494d353e4b3388441ede4a516%24%2412951451.60%2C4837859.41%24%24M%C2%B7B%E5%A2%A8%E8%A5%BF%E5%93%A5%E9%A4%90%E5%8E%85%28%E4%BA%94%E9%81%93%E5%8F%A3%E5%BA%97%29%24%24%26sc%3D131%26ec%3D131%26c%3D131%26pn%3D0%26rn%3D5%26wm%3D1/foo%3Dbar",
+      "conversion": "gcoord@1.0.7 BD09MC -> GCJ02，保留六位小数；未把百度原坐标直接标成GCJ-02。",
+      "conversionReference": "https://github.com/hujiulong/gcoord/blob/master/README.zh-CN.md",
+      "basis": "大众点评页面确认完整分店；中国墨西哥商会官网列出相同店名及华清嘉园12号楼地址；百度目的地同名同分店。"
+    },
+    {
+      "id": "0015", "locationName": "拾陆两鲜切牛肉自助火锅(新风街店)",
+      "address": "北京市西城区新风街与新风北街交叉口西140米",
+      "latitude": 39.961701, "longitude": 116.375822,
+      "url": "https://map.gaode.com/place/B0K3ZR8GPI",
+      "basis": "采用原记录明确给出的新风街分店检索，地图门店名称、新风街与西城区三项一致，地址及坐标来自同一结果。"
+    }
+  ],
+  "addressOnly": [
+    {"id":"0007","locationName":"江边城外烤全鱼(五道口购物中心店)","address":"北京市海淀区成府路28号五道口购物中心5层","url":"https://www.dianping.com/shop/FAjmuQ8th31W0DyP/photos","addressUrl":"https://us.trip.com/restaurant/china/beijing/detail/restaurant-15177627/","basis":"大众点评完整分店与原记录一致，携程列出门牌及楼层；坐标仍未核实。"},
+    {"id":"0008","locationName":"荆九爷爆炒桥头三嫩(五道口店)","address":"北京市海淀区学院路街道成府路23号","url":"https://map.baidu.com/mobile/webapp/place/detail/qt%3Dninf%26da_src%3Dshareurl%26wd%3D%E5%8C%97%E4%BA%AC%E6%B5%B7%E6%B7%80%E5%8C%BA%E5%AD%A6%E9%99%A2%E8%B7%AF%E8%A1%97%E9%81%93%E6%88%90%E5%BA%9C%E8%B7%AF%E4%BA%94%E9%81%93%26uid%3Daa58f0365a3bac50110daac4%26industry%3Dcater%26qid%3D1457637073125887816/","basis":"百度门店详情明确同名五道口店及门牌。公开链接中的nb_x/nb_y可能是搜索中心，未当作本店坐标。"},
+    {"id":"0009","locationName":"蔡澜点心(清河万象汇店)","address":"北京市海淀区清河中街66号院1号楼5层L551号","url":"https://chualamdimsum.com/services.html","basis":"品牌官网明确列出北京清河万象汇分店和具体铺位，按官网地址录入，未采用商场中心坐标。"},
+    {"id":"0011","locationName":"绿茶餐厅(新辰里学清路店)","address":"北京市海淀区学院路街道学清路甲8号1号楼一层101室","url":"https://www.china-greentea.com.cn/store-layout","basis":"官网明确列出新辰里学清路店；检索到的朝阳北辰东路新辰里店为不同分店，未套用其坐标。"},
+    {"id":"0013","locationName":"真食净香居·内蒙烧麦(惠新西街店)","address":"北京市朝阳区惠新西街23号","url":"https://www.trip.com/restaurant/china/beijing/detail/restaurant-136334214/","basis":"携程页面完整分店名与原记录一致；大众点评搜到的是亚运村店，未混用。"},
+    {"id":"0020","locationName":"寿司郎(西单大悦城店)","address":"北京市西城区西单北大街131号西单大悦城7层","url":"https://www.dianping.com/shop/l1m9Gnf512L6OAdy/photos?pg=6","addressUrl":"https://www.sohu.com/a/802241173_121955997","basis":"原括号内分店已足够明确。大众点评同分店页面及开业资料对应西单北大街131号7层，不再归为分店不明。"},
+    {"id":"0022","locationName":"海食膳盟胶东海鲜(学院南路店)","address":"北京市海淀区学院南路14号","url":"https://www.dianping.com/shop/2807668/photos?pg=22","addressUrl":"https://you.ctrip.com/food/ctripyouyoustar1/188980-dianping.html","basis":"大众点评确认学院南路店，携程及360地图同为学院南路14号；已排除北太平庄店。"},
+    {"id":"0044","locationName":"彭姐麻辣烫(海淀店)","address":"北京市海淀区王庄路33号楼1层底商","url":"https://www.dianping.com/shop/laPh5Niy9dXFyYH6/photos","addressUrl":"https://www.visitbeijing.com.cn/article/4EFsgv03nrr","basis":"大众点评对应海淀店，北京旅游网2023年资料列出王庄路33号楼，采用较新地址，不沿用2020年10号楼旧地址；尚未核实坐标。"},
+    {"id":"0045","locationName":"金谷园饺子馆(五道口店)","address":"北京市海淀区五道口东源大厦4层","url":"https://jinguyuan.cloud/","basis":"官网明确区分北邮、五道口两店，按五道口东源大厦4层录入，不混用北邮坐标。"},
+    {"id":"0047","locationName":"東發道茶冰廰(西单大悦城店)","address":"北京市西城区西单北大街131号西单大悦城7F-8","url":"https://www.visitbeijing.com.cn/article/4JsY5jPOsXE","basis":"北京旅游网明确记载西单大悦城7F-8，同原括号分店。"},
+    {"id":"0054","locationName":"垚焱馕坑烤肉(龙翔路店)","address":"北京市海淀区龙翔路4号","url":"https://www.dianping.com/shop/G2kk98o3dUKNxfg1/photos?pg=38","addressUrl":"https://you.ctrip.com/food/1/16552612.html","basis":"大众点评与携程完整分店一致，携程列龙翔路4号。"},
+    {"id":"0056","locationName":"三秦人家(八里庄店)","address":"北京市朝阳区八里庄南里32号楼1层32-2内3号","url":"https://us.trip.com/restaurant/china/beijing/detail/restaurant-120796834/","additionalUrl":"https://www.visitbeijing.com.cn/article/4IQCm5icOjV","basis":"携程具体分店和北京旅游网均指八里庄南里32号，采用携程详细房号。"},
+    {"id":"0057","locationName":"鑫粤福顺德干蒸店(北京首店)","address":"北京市朝阳区八里庄东里1号A区1号楼1层09a号","url":"https://big5.visitbeijing.com.cn/article/4RBNt53xfTk","basis":"北京朝阳文旅2026-04-16资料明确北京首店位于八里庄东里，与原地区匹配；未套用双井店地址。"},
+    {"id":"0059","locationName":"一楼一饭店(中关村店)","address":"北京市海淀区中关村大街49号大华科技大厦北侧（小骆驼烧烤旁）","url":"https://www.dianping.com/shop/k99WzbfKFQKuK3hj/photos?pg=44","addressUrl":"https://you.ctrip.com/food/1/134565305.html","basis":"大众点评找到中关村店，携程列具体地址；上一轮只找到三里屯店的结论已更正。"},
+    {"id":"0067","locationName":"渔沅·威海小渔村·鲜活海鲜(万柳亿城总店)","address":"北京市海淀区长春桥路11号万柳亿城中心C1座裙房2层201-6号","url":"https://www.dianping.com/shop/jcB04guy41UpRmZ0/photos?pg=6","addressUrl":"https://hk.trip.com/restaurant/china/beijing/detail/restaurant-45440859/","basis":"大众点评及携程完整总店一致，携程明确楼栋楼层房号。"},
+    {"id":"0068","locationName":"曹师傅大馅水饺(林业大学店)","address":"北京市海淀区学院路街道王庄路东王庄小区10号楼底商","url":"https://m.dianping.com/shop/41343264","addressUrl":"https://www.visitbeijing.com.cn/article/4HtdJrzSgkg","basis":"原记录北林对面对应大众点评林业大学店，北京旅游网列具体门牌。"},
+    {"id":"0074","locationName":"南京大牌档(清河万象汇店)","address":"北京市海淀区清河中街68号清河万象汇西区4层","url":"https://www.dianping.com/shop/G87UN2D8m9E1Sf1u/photos","addressUrl":"https://hk.trip.com/restaurant/china/beijing/detail/restaurant-120813163/","basis":"大众点评确认分店，携程及360地图均列清河万象汇西区4层；旧资料有4/5层写法，到店前宜核对铺位。"},
+    {"id":"0075","locationName":"徽韵人家·传承正宗徽菜(牡丹园店)","address":"北京市海淀区花园路2号牡丹科技楼33号楼一层","url":"https://www.dianping.com/shop/92598264/photos","addressUrl":"https://www.visitbeijing.com.cn/article/47QpGp1gzoF","basis":"大众点评分店名与原括号一致，北京旅游网及360地图地址一致。"}
+  ],
+  "corrections": [
+    {"id":"0059","reason":"已找到大众点评中关村店和携程详细地址，撤销仅有三里屯店、地点冲突的旧说明。"},
+    {"id":"0042","reason":"原记录明确五道口；公开百度地图列表及食客资料有五道口店线索，仍缺具体铺位及可靠坐标，不应因搜到亚运村店就说原分店有歧义。","url":"https://nicebowl.fun/92"},
+    {"id":"0041","reason":"原括号中关村已提供片区；大众点评附近列表及北京文旅资料列出中关村大融城店，尚缺完整门牌及可靠坐标。","url":"https://mp.visitbeijing.com.cn/a1/4SbSHlxnNHy"},
+    {"id":"0053","reason":"原名明确中关村大融城店；点评公开检索未取得本店完整资料，不是缺少分店名。"},
+    {"id":"0062","reason":"原名明确北京清河万象汇店；只读到其他商户附近列表中的同名线索，未拿其他商户楼层代替本店楼层。","url":"https://www.dianping.com/shop/8846414/photos/album"},
+    {"id":"0070","reason":"原名北京首店且地区写石油大院，美团公开活动页面确认同名店存在，但没有地址坐标，不采用活动URL里的星号占位经纬度。","url":"https://pmtmeishi.meituan.com/dp/prefer/list/1770662746?cityid=%2A&dpid=%2A&latitude=%2A&longitude=%2A&token=%2A"},
+    {"id":"0029","reason":"点评找到腊罗巴云南菜皂君庙店，位置符合央财附近；仍有原名腊罗八字形差异待核对。","url":"https://www.dianping.com/shop/21365023/photos/album/p2"},
+    {"id":"0073","reason":"点评找到新街口起源店：新街口南大街14号；原记录同时允许和平街店，本次保留两店选择，不擅自固定其中一家。","url":"https://www.dianping.com/shop/511011/photos/album"}
+  ]
+}
