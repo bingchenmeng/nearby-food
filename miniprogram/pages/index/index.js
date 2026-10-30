@@ -1,7 +1,6 @@
 const { resolveCloudImageUrls } = require('../../utils/format');
 const fav = require('../../utils/fav');
 const theme = require('../../utils/theme');
-const font = require('../../utils/font');
 const LOCAL_FOODS = require('../../data/foods');
 
 const SEG_ORDER = ['all', 'want', 'been'];
@@ -31,12 +30,7 @@ Page({
     // 外观设置（页内滑层，不走路由）
     settingsVisible: false,
     themes: theme.THEMES,
-    fonts: theme.FONTS,
     themeId: 'moss',
-    fontId: 'sans',
-    fontReady: false,
-    downloading: false,
-    fontSize: font.sizeLabel,
     pinned: false,
 
     randomVisible: false,
@@ -57,9 +51,7 @@ Page({
 
   syncAppearance() {
     this.setData({
-      themeId: theme.getThemeId(),
-      fontId: theme.getFontId(),
-      fontReady: font.isDownloaded()
+      themeId: theme.getThemeId()
     });
   },
 
@@ -85,46 +77,8 @@ Page({
     this.syncAppearance();
   },
 
-  async onPickFont(e) {
-    const id = e.currentTarget.dataset.id;
-    if (id === this.data.fontId && (id !== 'serif' || this.data.fontReady)) return;
-
-    wx.vibrateShort({ type: 'light' });
-
-    if (id !== 'serif') {
-      theme.setFontId(id);
-      theme.apply(this);
-      this.syncAppearance();
-      return;
-    }
-
-    if (this.data.downloading) return;
-
-    if (!font.isDownloaded()) {
-      this.setData({ downloading: true });
-      wx.showLoading({ title: '正在下载宋体…', mask: true });
-    }
-
-    try {
-      await font.load();
-      theme.setFontId('serif');
-      wx.hideLoading();
-      wx.showToast({ title: '宋体已启用', icon: 'none' });
-    } catch (err) {
-      console.warn('宋体加载失败', err);
-      wx.hideLoading();
-      wx.showToast({ title: '下载失败，先退回黑体', icon: 'none' });
-      theme.setFontId('sans');
-    } finally {
-      this.setData({ downloading: false });
-      theme.apply(this);
-      this.syncAppearance();
-    }
-  },
-
   resetAppearance() {
     theme.setThemeId('moss');
-    theme.setFontId('sans');
     theme.apply(this);
     this.syncAppearance();
     wx.showToast({ title: '已恢复默认', icon: 'none' });

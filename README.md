@@ -343,7 +343,7 @@ wx.chooseMedia({
 
 **布局**：v2 是「前 3 条精选大图卡 + 第 4 条起紧凑行卡」。现已改成统一行卡（左图右文，全列表同一节奏），顶部 hero + 底部固定「帮我选一家」，见下面「新版布局与浏览器原型」。
 
-**配色**：默认米色底 `#F6F2E8` / 墨绿 `#35603F` / 霁黄 `#B9762F` / 墨字 `#1D221C`，但不再写死 —— 全部走 `app.wxss` 的 CSS 变量，见「主题与字体」。
+**配色**：默认米色底 `#F6F2E8` / 墨绿 `#35603F` / 霁黄 `#B9762F` / 墨字 `#1D221C`，但不再写死 —— 全部走 `app.wxss` 的 CSS 变量，见「主题」。
 
 **品牌**：`assets/` 里放了 4 个 SVG（碗+筷子 logo、空碗插画、放大镜、心形），全部 base64 内联进 wxss 的 `background-image` —— 小程序 `<image>` 对 svg 支持不一致，base64 是唯一稳的写法。
 
@@ -359,14 +359,14 @@ wx.chooseMedia({
 
 **预览图**：`docs/theme-preview.png`（六套主题的配色示意，Pillow 生成，非真机截图）；真机效果以微信开发者工具为准。浏览器交互稿见 `prototype/index.html`。
 
-## 主题与字体（v3）
+## 主题（v3）
 
-页面根节点挂 `theme-xxx font-xxx`，配色全部走 CSS 变量（25 个 token，定义在 `app.wxss`），加主题只要多写一段 `.theme-新名字 { ... }`。
+页面根节点挂 `theme-xxx`，配色全部走 CSS 变量（25 个 token，定义在 `app.wxss`），加主题只要多写一段 `.theme-新名字 { ... }`。
 
 | 主题 | 底色 | 强调色 | 说明 |
 | --- | --- | --- | --- |
 | `moss` 米白墨绿 | #F6F2E8 | #35603F | 默认 |
-| `rice` 宣纸朱砂 | #F7F1E4 | #A63C2B | 配宋体最好看 |
+| `rice` 宣纸朱砂 | #F7F1E4 | #A63C2B | 文气 · 宣纸质感 |
 | `bean` 豆浆焦糖 | #FAF6EF | #7A5230 | 暖色 |
 | `night` 夜宵墨黑 | #16181A | #7FB08A | 夜间，`--on-accent` 反色处理 |
 | `whale` 云白纸页 | #FAF7EE | #276A8C | 冷调 · 蓝墨 |
@@ -376,43 +376,11 @@ wx.chooseMedia({
 
 预览（示意图，用 Pillow 按同款 token 画的，非真机截图）：`docs/theme-preview.png`，左亮右暗。
 
-字体只有两档：`sans`（黑体）/ `serif`（宋体，只作用于标题——hero、店名、详情标题、板块标题）。**正文永远黑体**，这是中文排版的常规做法，长段落用宋体在手机上读起来累。
+字体只有一档：系统黑体（`-apple-system` / `PingFang SC` / `Microsoft YaHei`）。**此前 v4 的「宋体按需下载」（`utils/font.js` + 云存储 `fonts/serif-subset.woff2` + `getFoods { font: true }`）已整体移除**，原因是云存储临时链接反复 403、维护成本高于收益；现在没有任何字体下载、没有 `--font-*` 类、也不依赖云存储取字体。
 
-字体栈：`"Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif`。iOS 命中系统宋体，安卓多数机型没有宋体会退回 sans —— 这是平台的限制，不是 bug。要两端一致必须 `wx.loadFontFace` 加载云存储里的字体子集，几 MB，第一版不做。
-
-入口：首页右上角 `Aa` 按钮 → 首页内的设置弹层（`pages/settings` 是旧版遗留页，未在 `app.json` 注册，不用它）。偏好只存本机（`shiyu_theme` / `shiyu_font`），不同步。
+入口：首页右上角 `Aa` 按钮 → 首页内的设置弹层（`pages/settings` 是旧版遗留页，未在 `app.json` 注册，不用它）。偏好只存本机（`shiyu_theme`），不同步。
 
 改主题时记得 `theme.apply(this)` 已经处理了导航栏颜色和窗口底色（`wx.setNavigationBarColor` + `wx.setBackgroundColor`），新增页面只需在 `onShow` 里调一次。
-
-## 宋体：按需下载（v4）
-
-小程序主包有 2MB 限制，1.3MB 的字体塞进去所有人都得下。所以做成「想用的人点一下下载」。
-
-- 字体文件：`tools/fonts/serif-subset.woff2`（1.3MB，思源宋体 SC 可变字体按 `wght=600` 实例化后子集化）
-- 授权：SIL OFL 1.1，可自由分发（版权行 `© 2017-2022 Adobe`）
-- 覆盖：GB2312 一二级 6763 字 + ASCII + 常用标点 + 数据里出现的全部字符，共 7171 字
-- 字体族名：`FoodSerif`，CSS 里排在系统衬线之前，没加载成功会自动退回系统宋体/黑体
-
-### 上线前要做的两步
-
-1. 云开发控制台 → 存储 → 建 `fonts/` 目录 → 上传 `tools/fonts/serif-subset.woff2`
-   （上传后的 fileID 必须是 `cloud://cloud1-d7gf7iqage0a21941.636c-cloud1-d7gf7iqage0a21941-1511111577/fonts/serif-subset.woff2`，路径不对的话改 `utils/font.js` 和 `cloudfunctions/getFoods/index.js` 里的 `FONT_FILE_ID`）
-2. 重新部署 `getFoods`（新增了 `{ font: true }` 分支，用管理员身份取字体临时链接）
-
-### 取链接的两条路
-
-`utils/font.js` 先试客户端 `wx.cloud.getTempFileURL`（存储权限为「所有用户可读」时才通），
-失败就退回云函数 `getFoods { font: true }`。
-
-链接受**临时链接自己的到期时间**约束（URL 里的 `t=` 参数），缓存时按它判断还剩多久，
-到期前 5 分钟就换新的；不带 `t` 的链接才用 90 分钟兜底。别用本地「缓存了多久」判断 ——
-控制台里的 `Failed to load font ... 403` 就是这个链接过期了。
-
-### 失败兜底
-
-`loadFontFace` 失败（403 / 签名过期）时会丢掉缓存**重取一次**再试；
-还是失败才抛错，页面 toast「下载失败，先退回黑体」，字号设置自动回到 `sans`，不影响浏览。
-
 
 ## 新版布局与浏览器原型
 

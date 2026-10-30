@@ -118,27 +118,7 @@
     </view>
 
     <view class="sp-group">字体</view>
-    <view class="sp-fonts">
-      <view
-        wx:for="{{fonts}}"
-        wx:key="id"
-        class="sp-font {{fontId === item.id ? 'active' : ''}}"
-        hover-class="sp-pressed"
-        hover-stay-time="90"
-        data-id="{{item.id}}"
-        bindtap="onPickFont"
-      >
-        <view class="sp-sample {{item.id === 'serif' ? 'serif' : 'sans'}}">附近美食</view>
-        <view class="sp-font-meta">
-          <text class="sp-font-name">{{item.name}}</text>
-          <text class="sp-font-desc">{{item.id === 'serif' ? (fontReady ? '已下载，随时可用' : '需下载 ' + fontSize) : item.desc}}</text>
-        </view>
-        <view wx:if="{{item.id === 'serif' && !fontReady}}" class="sp-dl">{{downloading ? '下载中…' : '下载'}}</view>
-        <view wx:elif="{{fontId === item.id}}" class="sp-font-check">✓</view>
-      </view>
-    </view>
-
-    <view class="sp-hint">宋体是思源宋体子集（SIL OFL 授权，7000 多字），第一次点会后台下载 {{fontSize}}。下载失败会自动退回黑体，不影响用。</view>
+    <view class="sp-static">正文与标题统一使用系统黑体，不再下载额外字体。</view>
 
     <view class="sp-reset" hover-class="sp-pressed" bindtap="resetAppearance">恢复默认</view>
   </view>

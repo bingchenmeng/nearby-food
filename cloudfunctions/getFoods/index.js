@@ -4,10 +4,6 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
 const db = cloud.database();
 
-// 按需下载的宋体子集（tools/fonts/serif-subset.woff2 上传到云存储后就是这条路径）
-const FONT_FILE_ID =
-  'cloud://cloud1-d7gf7iqage0a21941.636c-cloud1-d7gf7iqage0a21941-1511111577/fonts/serif-subset.woff2';
-
 /**
  * 只读模式（v2）：内容由维护者在「金山表格 → 导入」流程里更新，用户只能浏览。
  *
@@ -59,19 +55,7 @@ async function attachImageUrls(foods) {
 }
 
 exports.main = async (event) => {
-  const { id, limit = 100, font } = event || {};
-
-  // 字体临时链接：客户端没有存储读权限时走这里拿
-  if (font) {
-    try {
-      const res = await cloud.getTempFileURL({ fileList: [FONT_FILE_ID] });
-      const item = (res.fileList || [])[0] || {};
-      // status 非 0 多半是存储里没有这个文件；带回去让客户端提示得准一点
-      return { url: item.tempFileURL || '', status: item.status || 0, fileID: FONT_FILE_ID };
-    } catch (e) {
-      return { url: '', error: e.message };
-    }
-  }
+  const { id, limit = 100 } = event || {};
 
   // 单条详情
   if (id) {

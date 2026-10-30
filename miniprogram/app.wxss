@@ -202,31 +202,6 @@ page {
   --glow-b: rgba(96, 74, 46, 0.3);
 }
 
-/* ===== 字体主题 ===== */
-.font-serif .hero-title,
-.font-serif .feat-name,
-.font-serif .row-name,
-.font-serif .sheet-title,
-.font-serif .page-title,
-.font-serif .block-title,
-.font-serif .empty-title,
-.font-serif .section-title,
-.font-serif .settings-btn {
-  font-family: "FoodSerif", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
-  letter-spacing: 1rpx;
-}
-
-.font-serif .hero-title {
-  font-weight: 800;
-}
-
-.font-serif .feat-name,
-.font-serif .row-name,
-.font-serif .sheet-title {
-  font-weight: 700;
-  letter-spacing: 0.5rpx;
-}
-
 /* ===== 页面容器 ===== */
 .app {
   background: var(--bg, #F6F2E8);

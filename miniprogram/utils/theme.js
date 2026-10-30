@@ -1,11 +1,10 @@
 /**
- * 主题 + 字体偏好
+ * 主题偏好
  *
  * 只存在本机 storage，不同步、不上云。换主题不影响任何数据。
- * 实现方式：页面根节点挂 theme-xxx font-xxx 类，wxss 里用 CSS 变量接管配色。
+ * 实现方式：页面根节点挂 theme-xxx 类，wxss 里用 CSS 变量接管配色。
  */
 const THEME_KEY = 'shiyu_theme';
-const FONT_KEY = 'shiyu_font';
 
 const THEMES = [
   {
@@ -20,7 +19,7 @@ const THEMES = [
   {
     id: 'rice',
     name: '宣纸朱砂',
-    desc: '文气 · 配宋体最好看',
+    desc: '文气 · 宣纸质感',
     swatch: ['#F7F1E4', '#A63C2B', '#8C6A3F'],
     bg: '#F7F1E4',
     nav: '#F7F1E4',
@@ -64,11 +63,6 @@ const THEMES = [
   }
 ];
 
-const FONTS = [
-  { id: 'sans', name: '黑体', desc: '系统默认，稳' },
-  { id: 'serif', name: '宋体', desc: '思源宋体子集，需下载' }
-];
-
 function read(key, fallback) {
   try {
     const value = wx.getStorageSync(key);
@@ -91,17 +85,8 @@ function getThemeId() {
   return THEMES.some(item => item.id === id) ? id : 'moss';
 }
 
-function getFontId() {
-  const id = read(FONT_KEY, 'sans');
-  return FONTS.some(item => item.id === id) ? id : 'sans';
-}
-
 function setThemeId(id) {
   write(THEME_KEY, id);
-}
-
-function setFontId(id) {
-  write(FONT_KEY, id);
 }
 
 function getTheme() {
@@ -109,13 +94,8 @@ function getTheme() {
   return THEMES.find(item => item.id === id) || THEMES[0];
 }
 
-function getFont() {
-  const id = getFontId();
-  return FONTS.find(item => item.id === id) || FONTS[0];
-}
-
 function classNames() {
-  return `theme-${getThemeId()} font-${getFontId()}`;
+  return `theme-${getThemeId()}`;
 }
 
 /**
@@ -147,15 +127,10 @@ function apply(page) {
 
 module.exports = {
   THEMES,
-  FONTS,
   THEME_KEY,
-  FONT_KEY,
   getThemeId,
-  getFontId,
   setThemeId,
-  setFontId,
   getTheme,
-  getFont,
   classNames,
   apply
 };
