@@ -1,114 +1,16 @@
-<view wx:if="{{food}}" class="detail app {{themeClass}}">
-  <view class="cover-wrap">
-    <image
-      wx:if="{{food.imageUrl}}"
-      class="cover"
-      src="{{food.imageUrl}}"
-      mode="aspectFill"
-    />
-    <view wx:else class="cover ph">
-      <text class="ph-emoji">🍜</text>
-      <text class="ph-text">好好吃饭</text>
-    </view>
+<view wx:if="{{food}}" class="detail app {{themeClass}} {{food.imageUrl ? 'with-cover' : 'without-cover'}}" style="--status-top: {{statusTop}}px;">
+  <button class="detail-back" bindtap="goBack" aria-label="返回首页"><view class="ui-icon icon-back-white"></view></button>
+  <view wx:if="{{food.imageUrl}}" class="cover-wrap"><image class="cover" src="{{food.imageUrl}}" mode="aspectFill" /></view>
+  <view class="head"><view class="name">{{food.restaurantName}}</view><view class="detail-meta"><view class="detail-price">{{food.priceLabel || food.priceText}}<text wx:if="{{food.priceLabel}}" class="per-person">/人</text></view><view class="meta-divider"></view><text>{{food.district || food.city || '地区待补充'}}</text><view class="meta-divider"></view><text>{{food.cuisine}}</text></view><view wx:if="{{food.dishName}}" class="dish"><view class="ui-icon icon-utensils"></view><view><text class="dish-label">推荐菜：</text>{{food.dishName}}</view></view></view>
+  <view class="detail-body">
+    <view wx:if="{{food.reason && food.reason !== '暂无推荐理由'}}" class="block"><view class="ui-icon icon-thumb"></view><view class="block-content"><view class="block-title">推荐理由</view><view class="body">{{food.reason}}</view></view></view>
+    <view wx:if="{{food.environment && food.environment !== '暂无环境描述'}}" class="block"><view class="ui-icon icon-note"></view><view class="block-content"><view class="block-title">就餐体验</view><view class="body">{{food.environment}}</view></view></view>
+    <view wx:if="{{food.notes && food.notes !== '暂无特别注意事项'}}" class="block"><view class="ui-icon icon-bulb"></view><view class="block-content"><view class="block-title">小提示</view><view class="body">{{food.notes}}</view></view></view>
+    <view class="location"><view class="ui-icon icon-pin"></view><view class="location-copy"><view class="location-label">详细地址</view><view class="location-address">{{storeLocation.address || '真实地址待补充'}}</view></view><view class="location-actions"><button class="location-primary" bindtap="openLocation" disabled="{{!storeLocation.canNavigate || openingLocation}}"><view class="ui-icon icon-navigation-white"></view>{{openingLocation ? '打开中…' : '到这去'}}</button><button class="location-secondary" bindtap="copyAddress" disabled="{{!storeLocation.address}}"><view class="ui-icon icon-copy"></view>复制地址</button></view></view>
+    <view wx:if="{{!storeLocation.canNavigate}}" class="location-hint">{{storeLocation.address ? '坐标待补充，暂不能导航' : '地址和坐标待补充，暂不能导航或复制地址'}}</view>
+    <view wx:if="{{food.source}}" class="info-row"><view class="ui-icon icon-users"></view><text class="info-key">信息来源</text><text class="info-val">{{food.source}}</text></view><view wx:if="{{food.verifiedAt || food.verifiedNote}}" class="info-row"><view class="ui-icon icon-clock"></view><text class="info-key">最近核实日期</text><text class="info-val">{{food.verifiedAt || food.verifiedNote}}</text></view>
   </view>
-
-  <view class="head">
-    <view class="name-row">
-      <text class="name">{{food.restaurantName}}</text>
-      <text wx:if="{{food.verificationStatus === '已核实'}}" class="chip verified">✓ 已核实</text>
-    </view>
-
-    <view wx:if="{{food.dishName}}" class="dish">{{food.dishName}}</view>
-
-    <view class="meta">{{food.metaLine}}</view>
-
-    <view class="chips">
-      <text class="chip">{{food.priceText}}</text>
-      <text class="chip" wx:if="{{food.cuisine}}">{{food.cuisine}}</text>
-      <text class="chip" wx:if="{{food.mealType}}">{{food.mealType}}</text>
-      <text class="chip" wx:if="{{food.soloFriendly}}">{{food.soloFriendly}}</text>
-    </view>
-  </view>
-
-  <view class="block">
-    <view class="block-title">为什么推荐</view>
-    <view class="body">{{food.reason || '这条还没来得及写推荐理由'}}</view>
-
-    <view wx:if="{{food.tasteTags.length}}" class="chips">
-      <text wx:for="{{food.tasteTags}}" wx:key="*this" class="chip taste">{{item}}</text>
-    </view>
-  </view>
-
-  <view class="block">
-    <view class="block-title">就餐体验</view>
-    <view class="body">{{food.environment || '暂无环境描述'}}</view>
-
-    <view class="note">
-      <text class="note-label">小提示</text>
-      <text class="note-text">{{food.notes || '暂无特别注意事项'}}</text>
-    </view>
-  </view>
-
-  <view class="block info">
-    <view class="info-row">
-      <text class="info-key">信息来源</text>
-      <text class="info-val">{{food.source || '未填写'}}</text>
-    </view>
-    <view class="info-row">
-      <text class="info-key">最近核实</text>
-      <text class="info-val">{{food.verifiedAt || food.verifiedNote || '暂无记录'}}</text>
-    </view>
-    <view class="info-row">
-      <text class="info-key">信息状态</text>
-      <text class="info-val">{{food.verificationStatus}}</text>
-    </view>
-  </view>
-
-  <view class="tail">拿胃换来的清单 · 会一直更新</view>
-
-  <view class="action-bar">
-    <view
-      class="act {{favState === 'want' ? 'on want' : ''}}"
-      hover-class="pressed"
-      hover-stay-time="90"
-      data-type="want"
-      bindtap="onToggleFav"
-    >
-      <text class="act-icon">{{favState === 'want' ? '♥' : '♡'}}</text>
-      <text class="act-label">想去</text>
-    </view>
-
-    <view
-      class="act {{favState === 'been' ? 'on been' : ''}}"
-      hover-class="pressed"
-      hover-stay-time="90"
-      data-type="been"
-      bindtap="onToggleFav"
-    >
-      <text class="act-icon">{{favState === 'been' ? '✓' : '○'}}</text>
-      <text class="act-label">去过</text>
-    </view>
-
-    <button class="act share" hover-class="pressed" hover-stay-time="90" open-type="share">
-      <text class="act-icon">↗</text>
-      <text class="act-label">分享</text>
-    </button>
-  </view>
+  <view class="action-bar"><button class="act {{favState === 'want' ? 'on want' : ''}}" data-type="want" bindtap="onToggleFav"><view class="ui-icon {{favState === 'want' ? 'icon-heart-filled' : 'icon-heart'}}"></view><text>{{favState === 'want' ? '已想去' : '想去'}}</text></button><button class="act {{favState === 'been' ? 'on been' : ''}}" data-type="been" bindtap="onToggleFav"><view class="ui-icon {{favState === 'been' ? 'icon-check-filled' : 'icon-check'}}"></view><text>{{favState === 'been' ? '已去过' : '去过'}}</text></button><button class="act share" open-type="share"><view class="ui-icon icon-share"></view><text>分享</text></button></view>
 </view>
-
-<view wx:elif="{{loading}}" class="detail app {{themeClass}}">
-  <view class="cover-wrap">
-    <view class="cover sk"></view>
-  </view>
-  <view class="head">
-    <view class="sk-line w60"></view>
-    <view class="sk-line w40"></view>
-    <view class="sk-line w80"></view>
-  </view>
-</view>
-
-<view wx:else class="detail app {{themeClass}} empty">
-  <view class="empty-emoji">🥢</view>
-  <view class="empty-title">没有找到这条记录</view>
-  <view class="empty-sub">它可能已经下架了，或者链接过期了</view>
-</view>
+<view wx:elif="{{loading}}" class="detail app {{themeClass}}"><view class="loading-text">正在读取店铺…</view></view>
+<view wx:else class="detail app {{themeClass}} empty"><view>没有找到这条记录</view><button bindtap="goBack">返回首页</button></view>

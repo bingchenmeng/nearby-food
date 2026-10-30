@@ -1,4 +1,5 @@
 {
   "navigationBarTitleText": "附近美食",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "navigationStyle": "custom"
 }

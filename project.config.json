@@ -22,12 +22,7 @@
   "condition": {},
   "srcMiniprogramRoot": "miniprogram/",
   "packOptions": {
-    "ignore": [
-      {
-        "value": "pages/settings",
-        "type": "folder"
-      }
-    ],
+    "ignore": [],
     "include": []
   },
   "editorSetting": {

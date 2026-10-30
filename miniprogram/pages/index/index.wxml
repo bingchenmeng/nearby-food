@@ -1,188 +1,47 @@
-<view class="page app {{themeClass}}">
-  <!-- 顶部 -->
+<view class="page app {{themeClass}}" style="--status-top: {{statusTop}}px;">
+  <view class="nav-safe"></view>
   <view class="hero">
-    <view class="brand">
-      <view class="brand-mark"></view>
-      <text class="eyebrow">USTB · FOOD NOTES</text>
-      <view class="settings-btn" bindtap="openSettings">Aa</view>
+    <view class="heading-row">
+      <view class="hero-title">附近美食</view>
+      <button class="settings-btn" bindtap="openSettings" aria-label="外观设置"><view class="ui-icon icon-sun"></view>外观</button>
     </view>
-
-    <view class="hero-title">这一片，我吃明白了</view>
-    <view class="hero-sub">{{displayCount ? displayCount + ' 家，一家一家吃出来的' : '一家一家吃出来的'}}</view>
-
-    <view class="hero-stats">
-      <view class="stat">
-        <text class="stat-num">{{displayCount}}</text>
-        <text class="stat-unit">家店</text>
-      </view>
-      <view class="stat-line"></view>
-      <view class="stat">
-        <text class="stat-num">{{cuisines.length - 1}}</text>
-        <text class="stat-unit">种菜系</text>
-      </view>
-      <view class="stat-line"></view>
-      <view class="stat">
-        <text class="stat-num">{{favCounts.want + favCounts.been}}</text>
-        <text class="stat-unit">我的收藏</text>
-      </view>
-    </view>
+    <view class="hero-sub">{{foods.length ? '收录 ' + foods.length + ' 家 · ' : ''}}北京科技大学周边</view>
   </view>
-
-  <!-- 吸顶操作区：高度恒定，滚动时只加阴影，避免吸附瞬间整页重排 -->
   <view class="sticky {{pinned ? 'at-top' : ''}}">
     <view class="search">
-      <text class="search-icon">⌕</text>
-      <input
-        class="search-input"
-        placeholder="搜店名 / 菜品 / 菜系"
-        placeholder-class="search-ph"
-        value="{{keyword}}"
-        confirm-type="search"
-        bindinput="onSearch"
-      />
-      <view wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword">✕</view>
+      <view class="ui-icon icon-search"></view>
+      <input class="search-input" placeholder="搜索店名、菜品、菜系" placeholder-class="search-ph" value="{{keyword}}" confirm-type="search" bindinput="onSearch" aria-label="搜索店名、菜品、菜系" />
+      <button wx:if="{{keyword}}" class="search-clear" bindtap="clearKeyword" aria-label="清空搜索">清空</button>
     </view>
-
     <view class="seg">
-      <view class="seg-slider" style="transform: translateX({{segIndex * 100}}%)"></view>
-      <view class="seg-item {{listMode === 'all' ? 'on' : ''}}" data-mode="all" bindtap="onListModeTap">全部</view>
-      <view class="seg-item {{listMode === 'want' ? 'on' : ''}}" data-mode="want" bindtap="onListModeTap">想去 {{favCounts.want}}</view>
-      <view class="seg-item {{listMode === 'been' ? 'on' : ''}}" data-mode="been" bindtap="onListModeTap">去过 {{favCounts.been}}</view>
+      <button class="seg-item {{listMode === 'all' ? 'on' : ''}}" data-mode="all" bindtap="onListModeTap">全部</button>
+      <button class="seg-item {{listMode === 'want' ? 'on' : ''}}" data-mode="want" bindtap="onListModeTap">想去 <text class="seg-count">{{favCounts.want}}</text></button>
+      <button class="seg-item {{listMode === 'been' ? 'on' : ''}}" data-mode="been" bindtap="onListModeTap">去过 <text class="seg-count">{{favCounts.been}}</text></button>
     </view>
-
     <scroll-view scroll-x class="filters" enable-flex show-scrollbar="{{false}}">
-      <view
-        wx:for="{{cuisines}}"
-        wx:key="*this"
-        class="filter {{activeCuisine === item ? 'active' : ''}}"
-        data-value="{{item}}"
-        bindtap="onCuisineTap"
-      >{{item}}</view>
+      <button wx:for="{{cuisines}}" wx:key="*this" class="filter {{activeCuisine === item ? 'active' : ''}}" data-value="{{item}}" bindtap="onCuisineTap">{{item}}</button>
     </scroll-view>
   </view>
-
-  <view class="section-head">
-    <text class="section-title">吃过的</text>
-    <text class="section-count">{{filteredFoods.length}} 条</text>
-  </view>
-
-  <!-- 加载中：只在首屏没数据时占位，下拉刷新时保留旧列表，避免页面高度突然变化 -->
-  <view wx:if="{{loading && !foods.length}}" class="skeleton-wrap">
-    <view class="skeleton" wx:for="{{[1,2]}}" wx:key="*this">
-      <view class="sk-img"></view>
-      <view class="sk-line w70"></view>
-      <view class="sk-line w40"></view>
-      <view class="sk-line w85"></view>
-    </view>
-  </view>
-
-  <!-- 空状态 -->
+  <view class="section-head"><text class="section-title">{{keyword ? '搜索结果' : (listMode === 'want' ? '想去的店' : (listMode === 'been' ? '去过的店' : '全部店铺'))}}</text><text class="section-count">{{filteredFoods.length}} 家</text></view>
+  <view wx:if="{{loading && !foods.length}}" class="skeleton-wrap"><view class="skeleton" wx:for="{{[1,2]}}" wx:key="*this"><view class="sk-line w70"></view><view class="sk-line w40"></view><view class="sk-line w85"></view></view></view>
   <view wx:elif="{{filteredFoods.length === 0}}" class="empty">
-    <view class="empty-art {{listMode === 'all' && !keyword ? 'bowl' : (listMode === 'all' ? 'search' : 'heart')}}"></view>
-    <view class="empty-title">
-      {{listMode === 'all' ? (keyword ? '这家还没被吃明白' : '清单正在整理') : (listMode === 'want' ? '想去的还没攒起来' : '还没留下脚印')}}
-    </view>
-    <view class="empty-sub">
-      {{listMode === 'all' ? (keyword ? '换个词儿试试，或者点「全部」看整张地图' : '重新编译一次，数据在 miniprogram/data/foods.js 里') : '在详情页点一下，就记在这儿了'}}
-    </view>
+    <view class="empty-title">{{keyword || activeCuisine !== '全部' ? '没有符合条件的店铺' : (listMode === 'want' ? '还没有想去的店' : (listMode === 'been' ? '还没有标记去过的店' : '清单正在整理'))}}</view>
+    <view class="empty-sub">{{keyword || activeCuisine !== '全部' ? '试试其他关键词，或切换菜系' : (listMode === 'all' ? '稍后再来看看，或下拉刷新' : '打开店铺详情，点「想去」或「去过」即可添加')}}</view>
   </view>
-
-  <!-- 列表：前 3 条大图，其余紧凑行 -->
-  <block wx:for="{{filteredFoods}}" wx:key="_id">
-    <!-- 精选大卡 -->
-    <view
-      wx:if="{{index < featuredCount}}"
-      class="feat hover-card"
-      hover-class="pressed"
-      hover-stay-time="90"
-      data-id="{{item._id}}"
-      bindtap="openDetail"
-      bindlongpress="onCardLongPress"
-      style="animation-delay: {{index * 60}}ms"
-    >
-      <view class="feat-media">
-        <image wx:if="{{item.imageUrl}}" class="feat-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
-        <view wx:else class="feat-img ph">
-          <text class="ph-emoji">🍜</text>
-        </view>
-
-        <view class="feat-shade"></view>
-
-        <view class="feat-badges">
-          <text wx:if="{{item.priceLabel}}" class="badge dark">{{item.priceLabel}}</text>
-          <text wx:if="{{item.favState === 'want'}}" class="badge light">♡ 想去</text>
-          <text wx:elif="{{item.favState === 'been'}}" class="badge light">✓ 去过</text>
-        </view>
-
-        <view class="feat-caption">
-          <text class="feat-name">{{item.restaurantName}}</text>
-          <text wx:if="{{item.dishName}}" class="feat-dish">{{item.dishName}}</text>
-        </view>
-      </view>
-
-      <view class="feat-body">
-        <view class="feat-meta">
-          <text>{{item.city}}</text>
-          <text wx:if="{{item.district}}"> · {{item.district}}</text>
-          <text> · {{item.cuisine}}</text>
-          <text wx:if="{{item.verificationStatus === '已核实'}}" class="verified"> · ✓ 已核实</text>
-        </view>
-
-        <view class="feat-reason">{{item.reason}}</view>
-      </view>
-    </view>
-
-    <!-- 紧凑行 -->
-    <view
-      wx:else
-      class="row hover-card"
-      hover-class="pressed"
-      hover-stay-time="90"
-      data-id="{{item._id}}"
-      bindtap="openDetail"
-      bindlongpress="onCardLongPress"
-    >
-      <view class="row-media">
-        <image wx:if="{{item.imageUrl}}" class="row-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
-        <view wx:else class="row-img ph">
-          <text class="row-ph-emoji">🍜</text>
-        </view>
-      </view>
-
-      <view class="row-body">
-        <view class="row-name">{{item.restaurantName}}</view>
-        <view wx:if="{{item.dishName}}" class="row-dish">{{item.dishName}}</view>
-        <view class="row-meta">
-          <text>{{item.district || item.city}}</text>
-          <text> · {{item.cuisine}}</text>
-        </view>
-        <view class="row-foot">
-          <text class="row-price">{{item.priceLabel || item.priceText}}</text>
-          <text wx:if="{{item.favState === 'want'}}" class="row-fav want">♡ 想去</text>
-          <text wx:elif="{{item.favState === 'been'}}" class="row-fav been">✓ 去过</text>
-        </view>
-      </view>
-    </view>
-  </block>
-
-  <view wx:if="{{filteredFoods.length}}" class="footer-note">
-    共 {{foods.length}} 家 · 持续更新
+  <view wx:for="{{filteredFoods}}" wx:key="_id" class="row {{item.imageUrl ? 'has-image' : 'no-image'}}" hover-class="pressed" data-id="{{item._id}}" bindtap="openDetail" bindlongpress="onCardLongPress" role="button" aria-label="查看{{item.restaurantName}}详情">
+    <image wx:if="{{item.imageUrl}}" class="row-img" src="{{item.imageUrl}}" mode="aspectFill" lazy-load />
+    <view wx:else class="row-placeholder"><view class="ui-icon icon-bowl"></view></view>
+    <view class="row-body"><view class="row-name">{{item.restaurantName}}</view><view class="row-meta"><text class="row-price">{{item.priceLabel || item.priceText}}</text><view class="meta-divider"></view><text>{{item.district || item.city || '地区待补充'}}</text><view class="meta-divider"></view><text>{{item.cuisine}}</text></view><view wx:if="{{item.dishName}}" class="row-dish">推荐菜：{{item.dishName}}</view><view wx:if="{{item.reason && item.reason !== '暂无推荐理由'}}" class="row-reason">{{item.reason}}</view><view wx:if="{{item.notes}}" class="row-note">{{item.notes}}</view><view wx:if="{{item.favState}}" class="row-fav">{{item.favState === 'want' ? '已加入想去' : '已去过'}}</view></view><view class="ui-icon icon-chevron row-chevron"></view>
   </view>
-
-<!-- 今天吃啥 -->
-<view class="fab {{rolling ? 'rolling' : ''}}" bindtap="goRandom">
-  <text class="fab-emoji">🎲</text>
-  <text class="fab-text">吃啥</text>
-</view>
-
+  <button class="random-entry" bindtap="goRandom"><view class="ui-icon icon-utensils-green"></view><view class="random-copy"><view class="random-title">今天吃啥</view></view></button>
 <!-- 随机结果 -->
 <view wx:if="{{randomVisible}}" class="sheet-mask" bindtap="closeRandom">
   <view class="sheet" catchtap="noop">
     <view class="sheet-grip"></view>
 
-    <view class="sheet-eyebrow">{{rolling ? '正在挑…' : '今天就吃这家吧'}}</view>
+    <view class="sheet-result-label">{{rolling ? '正在挑…' : '今天就吃这家吧'}}</view>
 
-    <view class="sheet-media {{rolling ? 'blur' : ''}}">
+    <view wx:if="{{random.imageUrl}}" class="sheet-media {{rolling ? 'blur' : ''}}">
       <image
         wx:if="{{random.imageUrl}}"
         class="sheet-img"
@@ -190,7 +49,7 @@
         mode="aspectFill"
       />
       <view wx:else class="sheet-img ph">
-        <text class="ph-emoji">🍜</text>
+        <text class="photo-empty">暂无照片</text>
       </view>
 
       <view
@@ -229,7 +88,7 @@
       <text class="sp-title">外观</text>
       <view class="sp-close" bindtap="closeSettings">✕</view>
     </view>
-    <view class="sp-sub">换个颜色，换个心情。只存在这台手机上。</view>
+    <view class="sp-sub">配色偏好仅保存在当前设备。</view>
 
     <view class="sp-group">配色</view>
     <view class="sp-grid">
@@ -256,29 +115,6 @@
         <view wx:if="{{themeId === item.id}}" class="sp-check">✓</view>
       </view>
     </view>
-
-    <view class="sp-group">字体</view>
-    <view class="sp-fonts">
-      <view
-        wx:for="{{fonts}}"
-        wx:key="id"
-        class="sp-font {{fontId === item.id ? 'active' : ''}}"
-        hover-class="sp-pressed"
-        hover-stay-time="90"
-        data-id="{{item.id}}"
-        bindtap="onPickFont"
-      >
-        <view class="sp-sample {{item.id === 'serif' ? 'serif' : 'sans'}}">这一片，我吃明白了</view>
-        <view class="sp-font-meta">
-          <text class="sp-font-name">{{item.name}}</text>
-          <text class="sp-font-desc">{{item.id === 'serif' ? (fontReady ? '已下载，随时可用' : '需下载 ' + fontSize) : item.desc}}</text>
-        </view>
-        <view wx:if="{{item.id === 'serif' && !fontReady}}" class="sp-dl">{{downloading ? '下载中…' : '下载'}}</view>
-        <view wx:elif="{{fontId === item.id}}" class="sp-font-check">✓</view>
-      </view>
-    </view>
-
-    <view class="sp-hint">宋体是思源宋体子集（SIL OFL 授权，7000 多字），第一次点会后台下载 {{fontSize}}。下载失败会自动退回黑体，不影响用。</view>
 
     <view class="sp-reset" hover-class="sp-pressed" bindtap="resetAppearance">恢复默认</view>
   </view>

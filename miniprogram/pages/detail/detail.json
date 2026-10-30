@@ -1,3 +1,4 @@
 {
-  "navigationBarTitleText": "美食详情"
+  "navigationBarTitleText": "美食详情",
+  "navigationStyle": "custom"
 }

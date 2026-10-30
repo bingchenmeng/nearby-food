@@ -1,50 +1,19 @@
 const { resolveCloudImageUrls } = require('../../utils/format');
 const fav = require('../../utils/fav');
 const theme = require('../../utils/theme');
-const font = require('../../utils/font');
 const LOCAL_FOODS = require('../../data/foods');
 
 const SEG_ORDER = ['all', 'want', 'been'];
-const FEATURED_COUNT = 3;
-
 function buildPriceLabel(food) {
   if (food.priceValue !== null && food.priceValue !== undefined && food.priceValue !== '') {
-    return `人均 ¥${food.priceValue}`;
+    return `¥${food.priceValue}`;
   }
   return '';
 }
 
-// 精选大卡：有图 + 有理由才拿得出手。
-// 以前是「前 3 条」= 最新 3 条，结果 0021-0023 三条都没有图，首屏是一整屏渐变占位。
-// 现在把挑选交给数据：先筛「有图且有理由」，再按信息完整度排（菜品名 > 价格 > 菜系），
-// 同分保持原顺序（createdAt 倒序），保证大图卡上不会出现半空的记录。
-function pickFeatured(list) {
-  const EMPTY_REASON = ['', '暂无推荐理由'];
-
-  const candidates = list.filter(
-    food =>
-      (food.imageUrl || food.imageFileID) &&
-      food.reason &&
-      EMPTY_REASON.indexOf(food.reason) === -1
-  );
-
-  const score = food => {
-    let value = 0;
-    if (food.dishName) value += 4;
-    if (food.priceValue || food.priceLabel) value += 2;
-    if (food.cuisine && food.cuisine !== '其他') value += 1;
-    return value;
-  };
-
-  return candidates
-    .map((food, index) => ({ food, index, score: score(food) }))
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, FEATURED_COUNT)
-    .map(item => item.food);
-}
-
 Page({
   data: {
+    statusTop: 24,
     foods: [],
     filteredFoods: [],
     keyword: '',
@@ -61,19 +30,17 @@ Page({
     // 外观设置（页内滑层，不走路由）
     settingsVisible: false,
     themes: theme.THEMES,
-    fonts: theme.FONTS,
     themeId: 'moss',
-    fontId: 'sans',
-    fontReady: false,
-    downloading: false,
-    fontSize: font.sizeLabel,
     pinned: false,
-    featuredCount: FEATURED_COUNT,
 
     randomVisible: false,
     random: null,
     rolling: false,
     favBounce: false
+  },
+
+  onLoad() {
+    try { const info = wx.getWindowInfo(); this.setData({ statusTop: info.statusBarHeight || 24 }); } catch (e) {}
   },
 
   onShow() {
@@ -84,9 +51,7 @@ Page({
 
   syncAppearance() {
     this.setData({
-      themeId: theme.getThemeId(),
-      fontId: theme.getFontId(),
-      fontReady: font.isDownloaded()
+      themeId: theme.getThemeId()
     });
   },
 
@@ -112,46 +77,8 @@ Page({
     this.syncAppearance();
   },
 
-  async onPickFont(e) {
-    const id = e.currentTarget.dataset.id;
-    if (id === this.data.fontId && (id !== 'serif' || this.data.fontReady)) return;
-
-    wx.vibrateShort({ type: 'light' });
-
-    if (id !== 'serif') {
-      theme.setFontId(id);
-      theme.apply(this);
-      this.syncAppearance();
-      return;
-    }
-
-    if (this.data.downloading) return;
-
-    if (!font.isDownloaded()) {
-      this.setData({ downloading: true });
-      wx.showLoading({ title: '正在下载宋体…', mask: true });
-    }
-
-    try {
-      await font.load();
-      theme.setFontId('serif');
-      wx.hideLoading();
-      wx.showToast({ title: '宋体已启用', icon: 'none' });
-    } catch (err) {
-      console.warn('宋体加载失败', err);
-      wx.hideLoading();
-      wx.showToast({ title: '下载失败，先退回黑体', icon: 'none' });
-      theme.setFontId('sans');
-    } finally {
-      this.setData({ downloading: false });
-      theme.apply(this);
-      this.syncAppearance();
-    }
-  },
-
   resetAppearance() {
     theme.setThemeId('moss');
-    theme.setFontId('sans');
     theme.apply(this);
     this.syncAppearance();
     wx.showToast({ title: '已恢复默认', icon: 'none' });
@@ -352,18 +279,7 @@ Page({
       return cuisineMatch && modeMatch && (!keyword || text.includes(keyword));
     });
 
-    // 精选置顶：大图卡的条数跟着实际候选走，候选不足 3 条就让剩余条目直接用行卡
-    const featured = pickFeatured(filteredFoods);
-    const featuredIds = {};
-    featured.forEach(food => {
-      featuredIds[food._id] = true;
-    });
-    const rest = filteredFoods.filter(food => !featuredIds[food._id]);
-
-    this.setData({
-      filteredFoods: featured.concat(rest),
-      featuredCount: featured.length
-    });
+    this.setData({ filteredFoods });
   },
 
   openDetail(e) {
@@ -423,14 +339,14 @@ Page({
   // ---------- 今天吃啥 ----------
 
   currentPool() {
-    return this.data.filteredFoods.length ? this.data.filteredFoods : this.data.foods;
+    return this.data.filteredFoods;
   },
 
   goRandom() {
     const pool = this.currentPool();
 
     if (!pool.length) {
-      wx.showToast({ title: '清单是空的，先下拉刷新', icon: 'none' });
+      wx.showToast({ title: '暂无结果，请调整筛选', icon: 'none' });
       return;
     }
 
@@ -513,18 +429,18 @@ Page({
   // ---------- 分享 ----------
 
   onShareAppMessage() {
-    const count = this.data.foods.length || 31;
+    const count = this.data.foods.length;
     const cover = this.data.foods.find(item => item.imageUrl);
 
     return {
-      title: `这附近 ${count} 家，我替你吃过了`,
+      title: count ? `附近美食 · 已收录 ${count} 家店` : '附近美食 · 校园周边清单',
       path: '/pages/index/index',
       imageUrl: cover ? cover.imageUrl : ''
     };
   },
 
   onShareTimeline() {
-    const count = this.data.foods.length || 31;
-    return { title: `这附近 ${count} 家，我替你吃过了` };
+    const count = this.data.foods.length;
+    return { title: count ? `附近美食 · 已收录 ${count} 家店` : '附近美食 · 校园周边清单' };
   }
 });

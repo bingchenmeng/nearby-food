@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="admin-token" content="__ADMIN_TOKEN__">
+  <title>店铺位置 · 附近美食</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">附近美食<span>店铺位置</span></a>
+    <span class="local-label"><span class="status-dot"></span>本机开发工具</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h1>把好吃的，标在地图上。</h1><p>选择一家店，核对地址与坐标，再保存到小程序。</p></div>
+      <p id="progress" class="progress" aria-live="polite">正在读取店铺…</p>
+    </section>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="店铺选择">
+        <label class="search-label" for="search">查找店铺</label>
+        <input id="search" type="search" placeholder="输入店名、地区或记录 ID" autocomplete="off">
+        <div class="filter-row" role="group" aria-label="位置录入状态">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter" data-filter="missing" aria-pressed="false">待补充</button>
+          <button type="button" class="filter" data-filter="done" aria-pressed="false">已录入</button>
+        </div>
+        <p id="list-count" class="list-count"></p>
+        <div id="stores" class="store-list" aria-label="店铺列表"><p class="list-empty">正在读取…</p></div>
+        <button id="reload" class="reload" type="button">刷新店铺数据</button>
+      </aside>
+      <section class="editor" aria-labelledby="store-name">
+        <div id="empty" class="empty"><h2>先选择一家店</h2><p>左侧搜索店名，开始补充地图位置。</p></div>
+        <form id="form" hidden>
+          <div class="editor-heading">
+            <div><p id="store-meta" class="store-meta"></p><h2 id="store-name"></h2></div>
+            <span id="store-status" class="status-tag"></span>
+          </div>
+          <div class="guide"><p><strong>先核对具体分店</strong>，再填写地图位置。</p><p>使用 GCJ-02 坐标；腾讯地图、高德地图常用此坐标系。经度和纬度分开填写。</p><a href="https://lbs.qq.com/getPoint/" target="_blank" rel="noopener noreferrer">打开腾讯地图坐标拾取器 <span aria-hidden="true">↗</span></a></div>
+          <label for="location-name">地图显示名称 <span class="optional">选填</span></label>
+          <input id="location-name" name="locationName" maxlength="100" autocomplete="off">
+          <label for="address">详细地址 <span class="required">必填</span></label>
+          <textarea id="address" name="address" required maxlength="300" rows="2" placeholder="城市、道路、门牌号；商场内请补充楼层" autocomplete="off"></textarea>
+          <div class="coordinate-grid">
+            <div><label for="latitude">纬度 <span class="field-en">Latitude</span></label><input id="latitude" name="latitude" required type="number" step="any" min="-90" max="90" placeholder="北京通常为 39～40"><p class="field-help">范围 −90 到 90</p></div>
+            <div><label for="longitude">经度 <span class="field-en">Longitude</span></label><input id="longitude" name="longitude" required type="number" step="any" min="-180" max="180" placeholder="北京通常为 116 左右"><p class="field-help">范围 −180 到 180</p></div>
+          </div>
+          <p class="coordinate-note">拾取器如果输出“经度,纬度”，请分别对应填写；不要使用百度 BD-09 或 GPS WGS-84 坐标。</p>
+          <label class="confirm-row"><input id="confirmed" type="checkbox" required><span>我已核对分店和地图落点，确认这是店铺的位置。</span></label>
+          <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+          <div class="form-actions"><button id="save" class="primary" type="submit">保存位置</button><button id="reset" class="secondary" type="button">撤销未保存修改</button><span id="dirty-state" class="dirty-state"></span></div>
+          <div class="editor-footer"><p>保存后，在微信开发者工具点击“编译”即可查看。</p><button id="clear" type="button" class="danger-link" hidden>清除已保存坐标</button></div>
+        </form>
+      </section>
+    </div>
+    <footer class="page-footer">位置由开发人员维护 · 本页面仅在当前电脑运行</footer>
+  </main>
+</body>
+</html>
