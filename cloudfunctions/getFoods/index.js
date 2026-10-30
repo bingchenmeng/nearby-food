@@ -66,7 +66,8 @@ exports.main = async (event) => {
     try {
       const res = await cloud.getTempFileURL({ fileList: [FONT_FILE_ID] });
       const item = (res.fileList || [])[0] || {};
-      return { url: item.tempFileURL || '', fileID: FONT_FILE_ID };
+      // status 非 0 多半是存储里没有这个文件；带回去让客户端提示得准一点
+      return { url: item.tempFileURL || '', status: item.status || 0, fileID: FONT_FILE_ID };
     } catch (e) {
       return { url: '', error: e.message };
     }
