@@ -2,7 +2,17 @@ const { resolveCloudImageUrls } = require('../../utils/format');
 const fav = require('../../utils/fav');
 const theme = require('../../utils/theme');
 const LOCAL_FOODS = require('../../data/foods');
-const { getStoreLocation, getLocationView } = require('../../utils/location');
+// 位置模块缺失时（开发者工具没收录新文件 / 没重新编译）不能让整页崩，退化成「没有导航」
+let locationUtil = null;
+try {
+  locationUtil = require('../../utils/location');
+} catch (err) {
+  console.error('utils/location.js 没被打进包，详情页暂时不显示导航；请重新编译（Ctrl+B）', err);
+}
+const getStoreLocation = (locationUtil && locationUtil.getStoreLocation) || function () { return null; };
+const getLocationView = (locationUtil && locationUtil.getLocationView) || function () {
+  return { address: '', canNavigate: false };
+};
 
 // 本地数据包按 _id（= sourceRecordId）建索引，详情页先查它
 const LOCAL_MAP = {};
