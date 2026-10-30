@@ -33,8 +33,7 @@
     <view wx:else class="row-placeholder"><view class="ui-icon icon-bowl"></view></view>
     <view class="row-body"><view class="row-name">{{item.restaurantName}}</view><view class="row-meta"><text class="row-price">{{item.priceLabel || item.priceText}}</text><view class="meta-divider"></view><text>{{item.district || item.city || '地区待补充'}}</text><view class="meta-divider"></view><text>{{item.cuisine}}</text></view><view wx:if="{{item.dishName}}" class="row-dish">推荐菜：{{item.dishName}}</view><view wx:if="{{item.reason && item.reason !== '暂无推荐理由'}}" class="row-reason">{{item.reason}}</view><view wx:if="{{item.notes}}" class="row-note">{{item.notes}}</view><view wx:if="{{item.favState}}" class="row-fav">{{item.favState === 'want' ? '已加入想去' : '已去过'}}</view></view><view class="ui-icon icon-chevron row-chevron"></view>
   </view>
-  <view wx:if="{{filteredFoods.length}}" class="footer-note">共 {{foods.length}} 家 · 内容持续整理</view>
-  <button class="random-entry" bindtap="goRandom"><view class="ui-icon icon-utensils-green"></view><view class="random-copy"><view class="random-title">帮我选一家</view><view class="random-hint">不知道吃什么？试试这个小工具</view></view><view class="ui-icon icon-chevron"></view></button>
+  <button class="random-entry" bindtap="goRandom"><view class="ui-icon icon-utensils-green"></view><view class="random-copy"><view class="random-title">今天吃啥</view></view><view class="ui-icon icon-chevron"></view></button>
 <!-- 随机结果 -->
 <view wx:if="{{randomVisible}}" class="sheet-mask" bindtap="closeRandom">
   <view class="sheet" catchtap="noop">
