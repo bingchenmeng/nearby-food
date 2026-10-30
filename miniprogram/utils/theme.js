@@ -12,9 +12,9 @@ const THEMES = [
     id: 'moss',
     name: '米白墨绿',
     desc: '默认 · 清爽',
-    swatch: ['#F6F2E8', '#35603F', '#B9762F'],
-    bg: '#F6F2E8',
-    nav: '#F6F2E8',
+    swatch: ['#FDFAF5', '#288455', '#FF512B'],
+    bg: '#FDFAF5',
+    nav: '#FDFAF5',
     dark: false
   },
   {

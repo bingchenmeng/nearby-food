@@ -11,6 +11,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { getStoreLocation } = require('../miniprogram/utils/location');
 
 const SRC = path.join(__dirname, 'foods.json');
 const OUT = path.join(__dirname, '..', 'miniprogram', 'data', 'foods.js');
@@ -48,6 +49,12 @@ function build() {
   // 也不会因为重导数据换成云端随机 _id 而丢收藏。
   const records = foods.map(item => {
     const id = String(item.sourceRecordId || '').trim() || String(item.restaurantName || '').trim();
+    const hasCoordinate = ['latitude', 'longitude'].some(key =>
+      item[key] !== undefined && item[key] !== null && item[key] !== ''
+    );
+    if (hasCoordinate && !getStoreLocation(item)) {
+      throw new Error(`店铺 ${id} 的位置无效：请填写完整的 GCJ-02 纬度、经度，且不能为 (0, 0)`);
+    }
     return Object.assign({}, item, { _id: id });
   });
 

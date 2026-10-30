@@ -28,3 +28,7 @@ tools/sync-payload.json
 
 # 临时校验脚本
 tools/_*.js
+
+# 本分支的临时验证文件与下载打包产物
+/work/
+/outputs/

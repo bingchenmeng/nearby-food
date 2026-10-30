@@ -41,6 +41,11 @@ HEADER_MAP = {
     '详细地址或附近地标': 'address',
     '地址/地标': 'address',
     '地址 / 地标': 'address',
+    '详细地址': 'address',
+    '纬度': 'latitude',
+    '经度': 'longitude',
+    '位置名称': 'locationName',
+    '坐标系': 'coordinateSystem',
     '菜系 / 地方特色': 'cuisine',
     '菜系/地方特色': 'cuisine',
     '菜系': 'cuisine',
@@ -359,6 +364,30 @@ def convert(xlsx_path, sheet_index=1, extract_images_to=None):
     return records, exported, row_images
 
 
+def preserve_locations(records, previous):
+    """表格没填坐标时，按稳定记录 ID 保留开发人员录入的位置。"""
+    old_by_id = {str(item.get('sourceRecordId', '')): item for item in previous
+                 if item.get('sourceRecordId')}
+    count = 0
+    for record in records:
+        old = old_by_id.get(str(record.get('sourceRecordId', '')))
+        # 记录 ID 被复用给另一家店时，不沿用原店位置。
+        if not old or old.get('restaurantName') != record.get('restaurantName'):
+            continue
+        if 'latitude' in record or 'longitude' in record:
+            continue
+        if 'latitude' not in old or 'longitude' not in old:
+            continue
+        # 地址变更可能代表迁店，宁可待补充，也不要导航到旧店。
+        if record.get('address') and record.get('address') != old.get('address'):
+            continue
+        for field in ('latitude', 'longitude', 'coordinateSystem', 'locationName', 'address'):
+            if field in old:
+                record[field] = old[field]
+        count += 1
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('xlsx')
@@ -371,6 +400,16 @@ def main():
     args = parser.parse_args()
 
     records, exported, row_images = convert(args.xlsx, args.sheet, args.extract_images)
+
+    # 必须先读取再覆盖，防止重新导表抹掉本地补录的店铺坐标。
+    if os.path.exists(args.output):
+        with open(args.output, 'r', encoding='utf-8') as f:
+            raw_previous = f.read().strip()
+        previous = (json.loads(raw_previous) if raw_previous.startswith('[')
+                    else [json.loads(line) for line in raw_previous.splitlines() if line.strip()])
+        kept = preserve_locations(records, previous)
+        if kept:
+            print('已保留开发人员补录的位置：%d 条（按记录ID和店名匹配）' % kept)
 
     with open(args.output, 'w', encoding='utf-8') as f:
         if args.pretty:
