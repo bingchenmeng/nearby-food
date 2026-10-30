@@ -89,7 +89,7 @@
       <text class="sp-title">外观</text>
       <view class="sp-close" bindtap="closeSettings">✕</view>
     </view>
-    <view class="sp-sub">配色和字体偏好仅保存在当前设备。</view>
+    <view class="sp-sub">配色偏好仅保存在当前设备。</view>
 
     <view class="sp-group">配色</view>
     <view class="sp-grid">
@@ -116,9 +116,6 @@
         <view wx:if="{{themeId === item.id}}" class="sp-check">✓</view>
       </view>
     </view>
-
-    <view class="sp-group">字体</view>
-    <view class="sp-static">正文与标题统一使用系统黑体，不再下载额外字体。</view>
 
     <view class="sp-reset" hover-class="sp-pressed" bindtap="resetAppearance">恢复默认</view>
   </view>

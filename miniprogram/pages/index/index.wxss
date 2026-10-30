@@ -310,15 +310,6 @@
   font-size: 19rpx;
 }
 
-.sp-static {
-  padding: 24rpx 22rpx;
-  border-radius: var(--r-md);
-  background: var(--surface, #FFFFFF);
-  font-size: 22rpx;
-  line-height: 1.7;
-  color: var(--muted, #8B9086);
-}
-
 .sp-reset {
   margin-top: 28rpx;
   height: 88rpx;

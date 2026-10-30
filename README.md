@@ -376,9 +376,9 @@ wx.chooseMedia({
 
 预览（示意图，用 Pillow 按同款 token 画的，非真机截图）：`docs/theme-preview.png`，左亮右暗。
 
-字体只有一档：系统黑体（`-apple-system` / `PingFang SC` / `Microsoft YaHei`）。**此前 v4 的「宋体按需下载」（`utils/font.js` + 云存储 `fonts/serif-subset.woff2` + `getFoods { font: true }`）已整体移除**，原因是云存储临时链接反复 403、维护成本高于收益；现在没有任何字体下载、没有 `--font-*` 类、也不依赖云存储取字体。
+字体只有一档：系统黑体（`-apple-system` / `PingFang SC` / `Microsoft YaHei`）。**此前 v4 的「宋体按需下载」（`utils/font.js` + 云存储 `fonts/serif-subset.woff2` + `getFoods { font: true }`）已整体移除**，原因是云存储临时链接反复 403、维护成本高于收益；现在没有任何字体下载、没有 `--font-*` 类、也不依赖云存储取字体，外观弹层里也只剩配色一项。
 
-入口：首页右上角 `Aa` 按钮 → 首页内的设置弹层（`pages/settings` 是旧版遗留页，未在 `app.json` 注册，不用它）。偏好只存本机（`shiyu_theme`），不同步。
+入口：首页右上角 `Aa` 按钮 → 首页内的设置弹层（旧的 `pages/settings` 版本已删除）。偏好只存本机（`shiyu_theme`），不同步。
 
 改主题时记得 `theme.apply(this)` 已经处理了导航栏颜色和窗口底色（`wx.setNavigationBarColor` + `wx.setBackgroundColor`），新增页面只需在 `onShow` 里调一次。
 
